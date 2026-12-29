@@ -1,13 +1,15 @@
 /* ============================================================
    شغل محمد — منطق التطبيق
-   البيانات: tracks.json (المسارات) · tools.json (الأدوات) · todos.json
+   البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-let TRACKS = [], TTOOLS = [], TODOS = {};
-let META = {};
-
+const APP_VER = "v6";
 const BOT = "https://t.me/instinct_telegram_bot";
-const RKEY = "work_recent_v1";
+const HKEY = "work_hist_v1";
+const UKEY = "work_updates_v1";
+
+let TRACKS = [], TTOOLS = [], TODOS = {}, UPDATES = [], META = {};
+let UPD_SRC = "ملف التحديثات";
 
 const TOOL_STATUS = {
   "مربوطة ومتحققة": {cls:"p-ok", label:"مربوطة وشغالة"},
@@ -23,14 +25,12 @@ const tst = (s) => TOOL_STATUS[s] || {cls:"p-free", label: s || "—"};
 const isClosedTool = (t) => !!t.closed;
 
 const TRACK_STATE = {
-  "شغال": "s-run",
-  "خلص": "s-done",
-  "واقف": "s-hold",
-  "واقف على قرارك": "s-dec",
-  "متوقف بقرارك": "s-stop",
-  "مقفول": "s-closed"
+  "شغال": "s-run", "خلص": "s-done", "واقف": "s-hold",
+  "واقف على قرارك": "s-dec", "متوقف بقرارك": "s-stop", "مقفول": "s-closed"
 };
 const ITEM_STATE = { "مفتوح":"i-open", "مقفول":"i-done", "ملغي":"i-cancel", "مش مسجل":"i-unk", "جزئي":"i-part" };
+const UPD_STATE = { "اتنفذ":"u-done", "شغال":"u-run", "مستني":"u-wait", "متعطل":"u-block", "اتأجل":"u-late" };
+const HSTAT = ["مستني", "اتنفذ", "اتأجل"];
 
 const norm = (s) => (s||"").toString().toLowerCase()
   .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
@@ -42,53 +42,79 @@ const el = (id) => document.getElementById(id);
 function esc(s){ return (s==null?"":String(s)).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
 const tg = (text) => BOT + "?text=" + encodeURIComponent(text);
 
-/* ---------- آخر الطلبات ---------- */
-function getRecent(){ try { return JSON.parse(localStorage.getItem(RKEY) || "[]"); } catch(e){ return []; } }
-function addRecent(txt){
-  let r = getRecent().filter(x => x !== txt);
-  r.unshift(txt); r = r.slice(0, 6);
-  try { localStorage.setItem(RKEY, JSON.stringify(r)); } catch(e){}
-  renderRecent();
-}
-function renderRecent(){
-  const r = getRecent(), box = el("recents");
-  if(!r.length){ box.hidden = true; box.innerHTML = ""; return; }
-  box.hidden = false;
-  box.innerHTML = r.map(x => '<button class="recent" data-recent="'+esc(x)+'">'+esc(x)+'</button>').join("");
-}
-el("recents").addEventListener("click", (e)=>{
-  const b = e.target.closest("[data-recent]"); if(!b) return;
-  el("ask").value = b.dataset.recent; sendRequest();
-});
-
-/* ---------- إرسال الطلب ---------- */
-function sendRequest(){
-  const txt = el("ask").value.trim();
-  if(!txt){ el("ask").focus(); toast("اكتب طلبك الأول"); return; }
-  addRecent(txt);
-  try { navigator.clipboard.writeText(txt); } catch(e){}
-  const a = document.createElement("a");
-  a.href = tg(txt); a.target = "_blank"; a.rel = "noopener";
-  document.body.appendChild(a); a.click(); a.remove();
-  toast("لو الرسالة مش مكتوبة في تليجرام، الطلب اتنسخ — الصقه");
-}
-el("send").addEventListener("click", sendRequest);
-el("ask").addEventListener("keydown", (e)=>{ if((e.ctrlKey || e.metaKey) && e.key === "Enter") sendRequest(); });
-
-/* ---------- أدوات صغيرة ---------- */
 let toastT;
 function toast(msg){
   const t = el("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 3000);
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 3200);
 }
-function trackById(id){ return TRACKS.find(t => t.id === id); }
+
+/* ---------- السجل (localStorage) ---------- */
+function getHist(){ try { return JSON.parse(localStorage.getItem(HKEY) || "[]"); } catch(e){ return []; } }
+function saveHist(h){ try { localStorage.setItem(HKEY, JSON.stringify(h.slice(0,300))); } catch(e){} }
+function pushHist(text){
+  const h = getHist();
+  h.unshift({ id: "h" + Date.now(), text: text, ts: Date.now(), status: "مستني" });
+  saveHist(h); renderHist(); renderSet();
+}
+function cycleHist(id){
+  const h = getHist(), it = h.find(x => x.id === id);
+  if(!it) return;
+  it.status = HSTAT[(HSTAT.indexOf(it.status) + 1) % HSTAT.length];
+  saveHist(h); renderHist(); toast("الحالة: " + it.status);
+}
+function fmtDate(ts){
+  try {
+    return new Date(ts).toLocaleString("ar-EG", { day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
+  } catch(e){ return ""; }
+}
+
+function renderHist(){
+  const h = getHist();
+  el("histCount").textContent = h.length + " طلب";
+  if(!h.length){
+    el("histList").innerHTML = '<div class="empty"><b>مفيش طلبات لسه</b>اكتب طلبك من الخانة اللي تحت، وهيتسجل هنا</div>';
+    return;
+  }
+  el("histList").innerHTML = '<div class="hist">' + h.map(x =>
+    '<div class="hrow"><div class="hmain"><p>' + esc(x.text) + '</p>' +
+      '<span class="hdate">' + esc(fmtDate(x.ts)) + '</span></div>' +
+      '<button class="hstat ' + (x.status === "اتنفذ" ? "ok" : x.status === "اتأجل" ? "late" : "wait") +
+      '" data-hist="' + esc(x.id) + '">' + esc(x.status) + '</button></div>'
+  ).join("") + '</div>';
+}
+el("histList").addEventListener("click", (e)=>{
+  const b = e.target.closest("[data-hist]"); if(!b) return;
+  cycleHist(b.dataset.hist);
+});
+
+/* ---------- إيه اللي بيتعمل ---------- */
+function renderUpdates(){
+  const u = UPDATES;
+  el("updCount").textContent = u.length ? u.length + " تحديث" : "";
+  if(!u.length){
+    el("updList").innerHTML = '<div class="empty"><b>مفيش تحديثات</b>أول ما ينزل ملف تحديثات هيظهر هنا</div>';
+    return;
+  }
+  let html = "";
+  for(const x of u){
+    html += '<div class="urow">' +
+      '<div class="utop"><span class="utrack">' + esc(x.track || "—") + '</span>' +
+      '<span class="ustat ' + (UPD_STATE[x.status] || "u-wait") + '">' + esc(x.status || "—") + '</span></div>' +
+      '<p class="uwhat">' + esc(x.what) + '</p>' +
+      '<div class="umeta"><span>' + esc(x.date || "") + (x.time ? " · " + esc(x.time) : "") + '</span>' +
+      '<span class="usrc">' + esc(x.source || "مش مسجل") + '</span></div></div>';
+  }
+  el("updList").innerHTML = html;
+}
+
+/* ============================================================
+   الرئيسية
+   ============================================================ */
 const openItems = (t) => t.items.filter(i => i.s === "مفتوح");
 const doneItems = (t) => t.items.filter(i => i.s === "مقفول");
 const cancelItems = (t) => t.items.filter(i => i.s === "ملغي" || i.s === "مش مسجل");
+function trackById(id){ return TRACKS.find(t => t.id === id); }
 
-/* ============================================================
-   الرئيسية: الإحصائيات + اللي مستني قرار + كروت المسارات
-   ============================================================ */
 function renderStats(){
   const open = TRACKS.reduce((a,t)=> a + openItems(t).length, 0);
   const dec = TRACKS.reduce((a,t)=> a + t.decisions.length, 0);
@@ -98,7 +124,9 @@ function renderStats(){
     '<div class="stat"><b>'+items+'</b><span>بند متسجل</span></div>' +
     '<div class="stat"><b>'+open+'</b><span>بند مفتوح</span></div>' +
     '<div class="stat dec"><b>'+dec+'</b><span>مستني قرارك</span></div>';
-  el("brandsub").textContent = TRACKS.length + ' مسار · ' + open + ' بند مفتوح · ' + dec + ' مستني قرارك';
+  const sub = TRACKS.length + ' مسار · ' + open + ' بند مفتوح · ' + dec + ' مستني قرارك';
+  el("brandsub").textContent = sub;
+  el("dsub").textContent = sub;
   const up = el("upd");
   if(up) up.textContent = 'آخر تحديث: ' + (META.updated || 'مش مسجل');
 }
@@ -137,10 +165,7 @@ function trackCard(t){
       '<span class="since">من '+esc(t.since)+'</span>' +
     '</div></a>';
 }
-
-function renderTracks(){
-  el("trackList").innerHTML = TRACKS.map(trackCard).join("");
-}
+function renderTracks(){ el("trackList").innerHTML = TRACKS.map(trackCard).join(""); }
 
 /* ============================================================
    صفحة مسار
@@ -157,11 +182,9 @@ function renderTrack(id){
   if(!t){ location.hash = "#/"; return; }
   const o = openItems(t), dn = doneItems(t), cn = cancelItems(t);
   let h = '<a class="back" href="#/">‹ كل المسارات</a>';
-  h += '<div class="thead">' +
-        '<span class="tnum big">'+esc(t.num)+'</span>' +
+  h += '<div class="thead"><span class="tnum big">'+esc(t.num)+'</span>' +
         '<h2>'+esc(t.name)+'</h2>' +
-        '<span class="pill '+(TRACK_STATE[t.state]||"s-hold")+'">'+esc(t.state)+'</span>' +
-       '</div>';
+        '<span class="pill '+(TRACK_STATE[t.state]||"s-hold")+'">'+esc(t.state)+'</span></div>';
   h += '<p class="tline">'+esc(t.line)+'</p>';
   if(t.note) h += '<p class="caveat">'+esc(t.note)+'</p>';
 
@@ -171,14 +194,12 @@ function renderTrack(id){
         '<b class="nv">'+esc(n.v)+'</b><span class="ns">'+esc(n.s)+'</span></div>').join("") +
       '</div></section>';
   }
-
   if(t.decisions.length){
     h += '<section class="sec"><div class="sec-h"><h2 class="hdec">مستني قرارك</h2><span>'+t.decisions.length+'</span></div>' +
       '<div class="dec-list">' + t.decisions.map(d =>
         '<div class="dec static"><div class="dt"><b>'+esc(d.q)+'</b>'+(d.note?'<p>'+esc(d.note)+'</p>':'')+'</div></div>'
       ).join("") + '</div></section>';
   }
-
   if(o.length){
     h += '<section class="sec"><div class="sec-h"><h2>اللي مفتوح</h2><span>'+o.length+'</span></div>' +
       '<ul class="items">'+o.map(itemRow).join("")+'</ul></section>';
@@ -189,7 +210,6 @@ function renderTrack(id){
   if(cn.length){
     h += '<details class="fold"><summary>ملغي أو مش مسجل ('+cn.length+')</summary><ul class="items">'+cn.map(itemRow).join("")+'</ul></details>';
   }
-
   if(t.todos.length){
     h += '<section class="sec"><div class="sec-h"><h2>تودو مرتبطة</h2><span>'+t.todos.length+'</span></div>' +
       '<ul class="todos">' + t.todos.map(id => {
@@ -199,13 +219,12 @@ function renderTrack(id){
           '<span class="to">'+(td && td.owner==="user" ? "عليك" : "عليّ")+'</span></li>';
       }).join("") + '</ul></section>';
   }
-
   h += '<p class="src">آخر تحديث: '+esc(META.updated||"مش مسجل")+'</p>';
   el("viewTrack").innerHTML = h;
 }
 
 /* ============================================================
-   البحث الشامل: مسارات + بنود + أدوات
+   البحث الشامل
    ============================================================ */
 function globalSearch(q){
   const box = el("gresults");
@@ -231,13 +250,11 @@ function globalSearch(q){
     to.slice(0,40).map(t => '<li><a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.name)+'</a>' +
       '<span>'+esc(t.cat)+'</span></li>').join("") + '</ul></section>';
   if(!h) h = '<div class="empty"><b>مفيش نتايج</b>جرّب كلمة تانية</div>';
-
-  box.hidden = false;
-  box.innerHTML = h;
+  box.hidden = false; box.innerHTML = h;
 }
 
 /* ============================================================
-   الأدوات (زي ما هي)
+   الأدوات
    ============================================================ */
 let curCat = null;
 const qEl = () => el("q");
@@ -280,7 +297,6 @@ el("chips").addEventListener("click", (e)=>{
   curCat = b.dataset.cat || null;
   renderChips(); renderTools();
 });
-
 function renderTap(){
   const taps = TTOOLS.filter(t => t.tap);
   if(!taps.length) return;
@@ -291,7 +307,6 @@ function renderTap(){
     '<span class="w">'+esc(t.login)+'</span>'+
     '<a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">افتح</a></div>').join("");
 }
-
 function renderTools(){
   const q = norm(qEl().value);
   el("clr").classList.toggle("show", !!qEl().value);
@@ -326,7 +341,6 @@ function renderTools(){
   el("list").innerHTML = html;
   el("metaTxt").textContent = (q||curCat) ? items.length + " من " + live.length + " أداة" : live.length + " أداة";
 }
-
 document.addEventListener("click", async (e)=>{
   const a = e.target.closest("[data-ask]");
   if(!a) return;
@@ -337,35 +351,132 @@ document.addEventListener("click", async (e)=>{
 });
 
 /* ============================================================
-   التوجيه بين الشاشات
+   الإعدادات
+   ============================================================ */
+function renderSet(){
+  el("setVer").textContent = APP_VER;
+  el("setData").textContent = META.updated || "مش مسجل";
+  el("setHist").textContent = getHist().length + " طلب";
+}
+el("btnRefresh").addEventListener("click", async ()=>{ await boot(); toast("البيانات اتحدثت"); });
+el("btnClearHist").addEventListener("click", ()=>{ saveHist([]); renderHist(); renderSet(); toast("السجل اتمسح"); });
+
+/* ============================================================
+   خانة الكتابة (زي ChatGPT)
+   ============================================================ */
+let pendingImg = null;
+
+function cchipsRender(){
+  const box = el("cchips");
+  if(!pendingImg){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = '<span class="achip">صورة: ' + esc(pendingImg.name) +
+    ' <button data-rmimg aria-label="شيل">×</button></span>';
+}
+el("cchips").addEventListener("click", (e)=>{
+  if(e.target.closest("[data-rmimg]")){ pendingImg = null; cchipsRender(); }
+});
+el("btnImg").addEventListener("click", ()=> el("fileImg").click());
+el("fileImg").addEventListener("change", (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  pendingImg = f; cchipsRender();
+  el("fileImg").value = "";
+});
+
+/* المايك — بيختفي لو المتصفح مش داعمه */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SR){
+  const btn = el("btnMic"); btn.hidden = false;
+  let rec = null, listening = false;
+  btn.addEventListener("click", ()=>{
+    if(listening && rec){ rec.stop(); return; }
+    try {
+      rec = new SR(); rec.lang = "ar-EG"; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = (ev)=>{ const t = ev.results[0][0].transcript; el("ask").value = (el("ask").value + " " + t).trim(); grow(); };
+      rec.onend = ()=>{ listening = false; btn.classList.remove("on"); };
+      rec.onerror = ()=>{ listening = false; btn.classList.remove("on"); toast("المايك مش شغال دلوقتي"); };
+      rec.start(); listening = true; btn.classList.add("on");
+    } catch(err){ toast("المايك مش متاح"); }
+  });
+}
+
+function grow(){
+  const a = el("ask");
+  a.style.height = "auto";
+  a.style.height = Math.min(a.scrollHeight, 140) + "px";
+}
+el("ask").addEventListener("input", grow);
+
+async function copyImg(f){
+  try {
+    if(!window.ClipboardItem) return false;
+    const item = new ClipboardItem({ [f.type || "image/png"]: f });
+    await navigator.clipboard.write([item]);
+    return true;
+  } catch(e){ return false; }
+}
+
+async function sendRequest(){
+  const a = el("ask");
+  let txt = a.value.trim();
+  if(!txt && !pendingImg){ a.focus(); toast("اكتب طلبك الأول"); return; }
+  const img = pendingImg;
+  let note = "";
+  if(img){
+    const copied = await copyImg(img);
+    note = " [صورة: " + img.name + (copied ? " — اتنسخت للحافظة" : "") + "]";
+  }
+  const full = (txt + note).trim();
+  pushHist(full);
+  try { navigator.clipboard.writeText(full); } catch(e){}
+  const link = document.createElement("a");
+  link.href = tg(full); link.target = "_blank"; link.rel = "noopener";
+  document.body.appendChild(link); link.click(); link.remove();
+  a.value = ""; pendingImg = null; cchipsRender(); grow();
+  toast(img ? "الطلب اتسجل — الصورة اتنسخت، والصقها في تليجرام" : "الطلب اتسجل — الرد هيوصلك على تليجرام");
+}
+el("send").addEventListener("click", sendRequest);
+el("ask").addEventListener("keydown", (e)=>{
+  if(e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); sendRequest(); }
+});
+
+/* ============================================================
+   التوجيه
    ============================================================ */
 function setTab(name){
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  document.querySelectorAll(".dnav a").forEach(a => a.classList.toggle("on", a.dataset.nav === name));
 }
+function showView(v){
+  ["viewHome","viewTrack","viewTools","viewHistory","viewUpdates","viewSettings"]
+    .forEach(id => { el(id).hidden = (id !== v); });
+}
+function drawer(open){
+  el("drawer").classList.toggle("show", open);
+  el("scrim").classList.toggle("show", open);
+  el("drawer").setAttribute("aria-hidden", open ? "false" : "true");
+}
+el("burger").addEventListener("click", ()=> drawer(!el("drawer").classList.contains("show")));
+el("scrim").addEventListener("click", ()=> drawer(false));
 
 function route(){
   const h = location.hash || "#/";
   const m = h.match(/^#\/t\/([\w-]+)/);
-  el("viewHome").hidden = true; el("viewTrack").hidden = true; el("viewTools").hidden = true;
-
-  if(m){
-    renderTrack(m[1]);
-    el("viewTrack").hidden = false;
-    setTab("home");
-  } else if(h.indexOf("#/tools") === 0){
-    renderChips(); renderTools();
-    el("viewTools").hidden = false;
-    setTab("tools");
-  } else {
-    el("viewHome").hidden = false;
-    setTab("home");
-  }
+  drawer(false);
+  if(m){ renderTrack(m[1]); showView("viewTrack"); setTab("home"); }
+  else if(h.indexOf("#/tools") === 0){ renderChips(); renderTools(); showView("viewTools"); setTab("tools"); }
+  else if(h.indexOf("#/history") === 0){ renderHist(); showView("viewHistory"); setTab("history"); }
+  else if(h.indexOf("#/updates") === 0){ renderUpdates(); showView("viewUpdates"); setTab("updates"); }
+  else if(h.indexOf("#/settings") === 0){ renderSet(); showView("viewSettings"); setTab(""); }
+  else { showView("viewHome"); setTab("home"); }
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 el("tabs").addEventListener("click", (e)=>{
   const b = e.target.closest(".tab"); if(!b) return;
-  location.hash = b.dataset.tab === "tools" ? "#/tools" : "#/";
+  const map = { home: "#/", tools: "#/tools", history: "#/history", updates: "#/updates" };
+  location.hash = map[b.dataset.tab] || "#/";
 });
 
 let gT;
@@ -408,10 +519,11 @@ async function getJSON(path, fallback){
 }
 
 async function boot(){
-  const [tr, tl, td] = await Promise.all([
+  const [tr, tl, td, up] = await Promise.all([
     getJSON('./tracks.json', null),
     getJSON('./tools.json', []),
-    getJSON('./todos.json', [])
+    getJSON('./todos.json', []),
+    getJSON('./updates.json', null)
   ]);
   if(!tr){
     el("trackList").innerHTML = '<div class="empty"><b>البيانات مش موجودة</b>افتح الصفحة مرة تانية والنت شغال</div>';
@@ -420,9 +532,18 @@ async function boot(){
     META = tr.meta || {};
   }
   TTOOLS = tl || [];
+  TODOS = {};
   for(const t of (td||[])) TODOS[t.id] = t;
 
-  renderStats(); renderDecisions(); renderTracks(); renderRecent(); renderTap(); renderChips();
+  if(up && up.updates && up.updates.length){
+    UPDATES = up.updates;
+    try { localStorage.setItem(UKEY, JSON.stringify(up)); } catch(e){}
+  } else {
+    try { const c = JSON.parse(localStorage.getItem(UKEY) || "null"); UPDATES = (c && c.updates) || []; } catch(e){ UPDATES = []; }
+  }
+
+  renderStats(); renderDecisions(); renderTracks(); renderTap(); renderChips();
+  renderHist(); renderUpdates(); renderSet();
   el("footSrc").textContent = 'المصدر: ' + (META.source || '') + '. أي رقم مكتوب جنبه مصدره، واللي مش مسجل مكتوب «مش مسجل».';
   route();
 }

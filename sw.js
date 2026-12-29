@@ -4,10 +4,10 @@
    كده أي نشر جديد بيوصل فورًا، ومفيش نسخة قديمة عالقة.
    كل نشر بيغيّر رقم النسخة تحت + رقم ?v= في index.html
    ============================================================ */
-const CACHE = 'work-app-v5';
+const CACHE = 'work-app-v6';
 const ASSETS = [
   './', './index.html',
-  './styles.css?v=5', './app.js?v=5',
+  './styles.css?v=6', './app.js?v=6',
   './tools.json', './tracks.json', './todos.json', './updates.json',
   './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',

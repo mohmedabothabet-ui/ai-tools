@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="شغل محمد">
-<link rel="stylesheet" href="./styles.css?v=5">
+<link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
 <div class="offline" id="offline">مفيش نت دلوقتي — كل حاجة شغالة من النسخة المحفوظة</div>
@@ -22,8 +22,8 @@
 <header>
   <div class="wrap">
     <div class="brand">
-      <img src="./icon-192.png" alt="" width="40" height="40">
-      <div>
+      <button class="burger" id="burger" aria-label="القايمة">☰</button>
+      <div class="bt">
         <h1>شغل محمد</h1>
         <p id="brandsub">جاري التحميل…</p>
       </div>
@@ -33,23 +33,35 @@
     <nav class="tabs" id="tabs">
       <button class="tab on" data-tab="home">المسارات</button>
       <button class="tab" data-tab="tools">الأدوات</button>
+      <button class="tab" data-tab="history">السجل</button>
+      <button class="tab" data-tab="updates">إيه اللي بيتعمل</button>
     </nav>
   </div>
 </header>
 
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead">
+    <img src="./icon-192.png" alt="" width="34" height="34">
+    <div><b>شغل محمد</b><span id="dsub">كل المسارات</span></div>
+  </div>
+  <nav class="dnav">
+    <a href="#/" data-nav="home"><span>▤</span> المسارات</a>
+    <a href="#/tools" data-nav="tools"><span>⌘</span> الأدوات</a>
+    <a href="#/history" data-nav="history"><span>◷</span> السجل</a>
+    <a href="#/updates" data-nav="updates"><span>✦</span> إيه اللي بيتعمل</a>
+    <a href="#/settings" data-nav="settings"><span>⚙</span> الإعدادات</a>
+  </nav>
+  <div class="dfoot">
+    <p>الردود بتوصلك على تليجرام، وبتتسجل هنا في السجل.</p>
+    <a class="askall" href="https://t.me/instinct_telegram_bot" target="_blank" rel="noopener">افتح شات محمد على تليجرام</a>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
 <main class="wrap">
 
-  <!-- ================= المسارات (الرئيسية) ================= -->
+  <!-- ================= المسارات ================= -->
   <div id="viewHome">
-    <section class="hero">
-      <label for="ask">عايز إيه؟</label>
-      <textarea id="ask" rows="2" placeholder="اكتب طلبك بالعربي… مثال: كمّل الوحدة الأولى، أو ابعت تقديم لوظيفة جديدة"></textarea>
-      <button class="send" id="send">ابعت الطلب لمحمد</button>
-      <div class="hint">أنا اللي هختار المسار وأشتغل عليه وأرجّعلك النتيجة</div>
-    </section>
-
-    <div class="recents" id="recents" hidden></div>
-
     <div class="stats" id="stats"></div>
     <p class="upd" id="upd"></p>
 
@@ -94,14 +106,57 @@
 
     <div id="list"></div>
   </div>
+
+  <!-- ================= السجل ================= -->
+  <div id="viewHistory" hidden>
+    <div class="sec-h"><h2>السجل</h2><span id="histCount"></span></div>
+    <p class="hintline">كل طلب كتبته، بتاريخه وحالته. دوس على الحالة تغيّرها: مستني ← اتنفذ ← اتأجل.</p>
+    <div id="histList"></div>
+  </div>
+
+  <!-- ================= إيه اللي بيتعمل ================= -->
+  <div id="viewUpdates" hidden>
+    <div class="sec-h"><h2>إيه اللي بيتعمل</h2><span id="updCount"></span></div>
+    <p class="hintline">ده بيتحدّث من ملف التحديثات اللي بيتنشر مع الأبلكيشن. لو النت قطع، بتشوف آخر نسخة محفوظة.</p>
+    <div id="updList"></div>
+  </div>
+
+  <!-- ================= الإعدادات ================= -->
+  <div id="viewSettings" hidden>
+    <div class="sec-h"><h2>الإعدادات</h2><span></span></div>
+    <div class="setrows">
+      <div class="setrow"><b>نسخة الأبلكيشن</b><span id="setVer">—</span></div>
+      <div class="setrow"><b>آخر تحديث للبيانات</b><span id="setData">—</span></div>
+      <div class="setrow"><b>الطلبات المحفوظة</b><span id="setHist">—</span></div>
+    </div>
+    <div class="setacts">
+      <button class="sbtn" id="btnRefresh">حدّث البيانات</button>
+      <button class="sbtn danger" id="btnClearHist">امسح السجل</button>
+    </div>
+    <p class="hintline">الرد مش بيوصل جوه الأبلكيشن: الطلب بيتبعت لمحمد على تليجرام، والرد بيجيلك هناك، وبيتسجل هنا في السجل.</p>
+  </div>
 </main>
 
 <div class="wrap">
   <footer>
     <p id="footSrc">المصدر: جرد 24 نوفمبر – 28 ديسمبر 2026. أي رقم مكتوب جنبه مصدره، واللي مش مسجل مكتوب «مش مسجل».</p>
-    <p>محتاج حاجة جوه مسار معين — تسجيل، ضغطة من موبايلك، أو تشغيل؟ اكتب طلبك فوق.</p>
     <a class="askall" href="https://t.me/instinct_telegram_bot" target="_blank" rel="noopener">افتح شات محمد على تليجرام</a>
   </footer>
+</div>
+
+<!-- ================= خانة الكتابة (زي ChatGPT) ================= -->
+<div class="composer" id="composer">
+  <div class="cwrap">
+    <div class="cchips" id="cchips" hidden></div>
+    <div class="cbox">
+      <button class="cbtn" id="btnImg" aria-label="صورة" title="صورة">◫</button>
+      <button class="cbtn" id="btnMic" aria-label="مايك" title="مايك" hidden>◉</button>
+      <textarea id="ask" rows="1" placeholder="عايز إيه؟" aria-label="عايز إيه؟"></textarea>
+      <button class="csend" id="send" aria-label="إرسال">↑</button>
+    </div>
+    <div class="chint">الطلب بيتبعت لمحمد على تليجرام — الرد هيوصلك هناك، وهيتسجل هنا في السجل.</div>
+    <input type="file" id="fileImg" accept="image/*" hidden>
+  </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -118,6 +173,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=5" defer></script>
+<script src="./app.js?v=6" defer></script>
 </body>
 </html>
