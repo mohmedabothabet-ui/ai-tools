@@ -1,0 +1,200 @@
+[
+ {
+  "id": "todo-01M9B7X7GEZS87ZHGWP474H6RH",
+  "title": "رفع واجهة الموقع لمستوى عالمي",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M9K77SZJ4HRXEK9A2RKAQ9N8",
+  "title": "صفحة مرجعية بكل البنود المطلوبة وحالتها",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M9V1BXKBP6SF7JYWTN5HTM1P",
+  "title": "إعادة بناء طبقة البيانات على 5 مراحل",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M9V1GWHRBY76S4YE5JRPCQJB",
+  "title": "عزل بيانات كل عميل في الأداة",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MA4BCK5CRVWWY9XEYTQVF8FT",
+  "title": "استضافة الأداة مش هتقف بعد انتهاء Trial",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MA9F67Q5H7FV2ZZM8Y8VWPKS",
+  "title": "كشف المشاكل تلقائي بدل ما تتكشف بالصدفة",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MA9HMVCVNPP45ASZBC6NDP21",
+  "title": "الأداة جاهزة للاستخدام اليومي قبل 27 ديسمبر",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MA9KVVETCXHPR1NE3B6PK7YY",
+  "title": "قرار 17 يناير: الأداة تنفع نكمل ولا لأ",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MABSJCMYDG2EDHAXXXVVK068",
+  "title": "تصميم المخازن والتحويلات والرصيد لكل مخزن",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MACYM5Y2XT2B4XKYG7WS04AE",
+  "title": "تعديلات مواقع المخزون اللي ضاعت في الاسترجاع ترجع",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAM7JMGXK0DCFTHEKHF7KKWW",
+  "title": "تقييم مستقل للأمان والبيانات على معايير عالمية",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAPF4GFZ8JRWW6VEG5K06WTE",
+  "title": "تدقيق كامل للأداة: كل شاشة وكل أيقونة وكل تفصيلة",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAQ8C3RTCQ3MHMR2KRTRTB66",
+  "title": "الأداة تستحمل عشر صيدليات في نفس الوقت",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAQ8ST11XWG6A6WCND1YWHTJ",
+  "title": "حساب تجريبي جاهز بضغطة",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAQ8ST4BQQ19X7NA0AAG2KWR",
+  "title": "فحص يومي ذاتي للأداة يبعت نتيجته",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAQ8ST7QD54CMX9M3RA97XV2",
+  "title": "تنبيه فرق الورقة والدفتر يظهر للمستخدم",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAQ8STB67B09V2Y9MYK42PQD",
+  "title": "تحذير التكلفة قبل البيع",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAQXF7KVYFM2H5ZTQRRDT1CE",
+  "title": "الحفظ تحت ثانية على بيانات حقيقية",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MARSWTXTQN1RCGQ8PW99WQTQ",
+  "title": "تستات البناء: 17 فاشل قديم يتصنف ويتصلح",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAS395CRJET1GY6AQBFABMKE",
+  "title": "بوابة اشتراك: تسجيل · دفع · إنفاذ · تجديد",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAY3C5CAWKMVWXJ4C5HTJ0CX",
+  "title": "إرجاع شغل الـstash: CSP بلا unsafe-inline + مؤشرات تحميل + عرض المورد",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAY6FSR1CGXBRHZTQZ682JFQ",
+  "title": "تقرير المبيعات اليومية بيرجع صفر وفيه فاتورة معتمدة",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MAYHN0SCX0MK86CKM8TX578Y",
+  "title": "متطلبات هيئة الدواء المصرية: الصلاحية والتشغيلة وEPTTS",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MB0X22PHDFV3MQS6E34TWKSN",
+  "title": "app_login بتبلع الأخطاء من غير أثر",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MB0XP6HBBG4PA5KHS1VENAVC",
+  "title": "حفظ الإعدادات من الشاشة مش بيوصل للقراءة",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MB1C3XRYYXVPDDME3Q1FTEWG",
+  "title": "ربط كل أدوات الذكاء الاصطناعي الممكنة من الـ179",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MB1HY0MWZY8C1M6B7CS7A05C",
+  "title": "الإنبوكس يفضل فيه المهم بس",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01MB1MXM7J2WTAPYFFPKWBRKWV",
+  "title": "كل مسارات الشغل تتنقل جوه الأبلكيشن، كل مسار لوحده",
+  "owner": "agent",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M82C6BHBK51HTF2QYNHY8BK4",
+  "title": "Gulf and Europe procurement job shortlist",
+  "owner": "user",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M84SSMCPE3GAN7NPG5WF5992",
+  "title": "Global e-commerce marketplace launch plan",
+  "owner": "user",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M87272QEJGC1DHJ19WH9NM3H",
+  "title": "Pharma AI tool idea shortlist for Egypt",
+  "owner": "user",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M9AFEPRWEW5HFC8H1R63AKJ3",
+  "title": "First certification course started for him",
+  "owner": "user",
+  "status": "open"
+ },
+ {
+  "id": "todo-01M9QAXATX3QGQ4WV1CHCGXHS6",
+  "title": "خطة عملية لتحسين فرص مقابلات المشتريات",
+  "owner": "user",
+  "status": "open"
+ }
+]

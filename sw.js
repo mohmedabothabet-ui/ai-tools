@@ -1,5 +1,5 @@
-const CACHE = 'ai-tools-v3';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './tools.json', './manifest.webmanifest', './icon-192.png',
+const CACHE = 'work-app-v4';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './tools.json', './tracks.json', './todos.json', './manifest.webmanifest', './icon-192.png',
   './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', (e) => {
