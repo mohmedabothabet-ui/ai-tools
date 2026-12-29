@@ -3,7 +3,7 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v6";
+const APP_VER = "v8";
 const BOT = "https://t.me/instinct_telegram_bot";
 const HKEY = "work_hist_v1";
 const UKEY = "work_updates_v1";
@@ -12,14 +12,21 @@ let TRACKS = [], TTOOLS = [], TODOS = {}, UPDATES = [], META = {};
 let UPD_SRC = "ملف التحديثات";
 
 const TOOL_STATUS = {
-  "مربوطة ومتحققة": {cls:"p-ok", label:"مربوطة وشغالة"},
-  "جاهزة بجوجل":    {cls:"p-g",  label:"جاهزة — جوجل"},
-  "محتاجة باسورد":  {cls:"p-pw", label:"محتاجة باسورد"},
-  "جاهزة من غير حساب": {cls:"p-free", label:"من غير حساب"},
-  "مش متأكد":       {cls:"p-unk", label:"مش متأكد"},
-  "اتقفلت":         {cls:"p-closed", label:"اتقفلت"},
-  "اتدمجت":         {cls:"p-merged", label:"اتدمجت"},
-  "اتغيّرت":        {cls:"p-changed", label:"غيّرت منتجها"}
+  "مربوطة وشغالة":    {cls:"p-ok",   label:"مربوطة وشغالة"},
+  "جاهزة تحتاج تسجيل": {cls:"p-g",    label:"جاهزة — محتاجة تسجيل"},
+  "محتاجة ضغطة":      {cls:"p-pw",   label:"محتاجة ضغطة"},
+  "مدفوعة":           {cls:"p-paid", label:"مدفوعة"},
+  "اتقفلت أو اتغيرت": {cls:"p-closed", label:"اتقفلت أو اتغيرت"},
+  "مش متأكد":         {cls:"p-unk",  label:"مش متأكد"},
+  "مربوطة ومتحققة":   {cls:"p-ok",   label:"مربوطة وشغالة"},
+  "جاهزة بجوجل":      {cls:"p-g",    label:"جاهزة — محتاجة تسجيل"},
+  "محتاجة باسورد":    {cls:"p-pw",   label:"محتاجة ضغطة"},
+  "جاهزة من غير حساب":{cls:"p-free", label:"من غير حساب"}
+};
+const ACC = {
+  "حساب":  {cls:"a-acct", label:"بحسابي"},
+  "بدون":  {cls:"a-free", label:"من غير حساب"},
+  "خطوة":  {cls:"a-step", label:"محتاجة خطوة"}
 };
 const tst = (s) => TOOL_STATUS[s] || {cls:"p-free", label: s || "—"};
 const isClosedTool = (t) => !!t.closed;
@@ -270,6 +277,7 @@ function cardHTML(t){
       '<span class="pill '+s.cls+'">'+esc(s.label)+'</span>' +
     '</div>' +
     '<div class="sub"><i>'+esc(t.cat)+'</i><i>'+esc(t.price)+'</i></div>' +
+    (t.acc && ACC[t.acc] ? '<div class="accrow"><span class="acc '+ACC[t.acc].cls+'">'+esc(ACC[t.acc].label)+'</span></div>' : '') +
     '<p class="need">محتاج: <b>'+esc(t.login)+'</b></p>' + note +
     '<div class="acts">' +
       '<a class="btn open" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">افتح الأداة</a>' +
@@ -297,6 +305,33 @@ el("chips").addEventListener("click", (e)=>{
   curCat = b.dataset.cat || null;
   renderChips(); renderTools();
 });
+function renderToolStats(){
+  const c = {};
+  for(const t of TTOOLS) c[t.status] = (c[t.status]||0) + 1;
+  const acc = {"حساب":0, "بدون":0, "خطوة":0};
+  for(const t of TTOOLS) if(t.acc && acc[t.acc]!==undefined) acc[t.acc]++;
+  const total = TTOOLS.length;
+  const strip = el("tstats");
+  if(strip){
+    strip.innerHTML =
+      '<div class="ts"><b>'+total+'</b><span>إجمالي</span></div>' +
+      '<div class="ts ok"><b>'+(c["مربوطة وشغالة"]||0)+'</b><span>مربوطة</span></div>' +
+      '<div class="ts g"><b>'+(c["جاهزة تحتاج تسجيل"]||0)+'</b><span>جاهزة للتسجيل</span></div>' +
+      '<div class="ts pw"><b>'+(c["محتاجة ضغطة"]||0)+'</b><span>ضغطة</span></div>' +
+      '<div class="ts paid"><b>'+(c["مدفوعة"]||0)+'</b><span>مدفوعة</span></div>' +
+      '<div class="ts cl"><b>'+(c["اتقفلت أو اتغيرت"]||0)+'</b><span>مقفولة</span></div>' +
+      '<div class="ts unk"><b>'+(c["مش متأكد"]||0)+'</b><span>مش متأكد</span></div>' +
+      '<div class="tsplit">من الـ'+(c["مربوطة وشغالة"]||0)+' المربوطة: <b>'+acc["حساب"]+'</b> بحسابي · <b>'+acc["بدون"]+'</b> من غير حساب · <b>'+acc["خطوة"]+'</b> محتاجة خطوة</div>';
+  }
+  const snap = el("tsnap");
+  if(snap){
+    snap.innerHTML = '<span class="sn-ic">⌘</span><span class="sn-t">الأدوات</span>' +
+      '<span class="sn-n">'+(c["مربوطة وشغالة"]||0)+' مربوطة من '+total+' · '+
+      (c["جاهزة تحتاج تسجيل"]||0)+' جاهزة للتسجيل · '+(c["محتاجة ضغطة"]||0)+' محتاجة ضغطة</span>' +
+      '<span class="sn-go">›</span>';
+  }
+}
+
 function renderTap(){
   const taps = TTOOLS.filter(t => t.tap);
   if(!taps.length) return;
@@ -542,7 +577,7 @@ async function boot(){
     try { const c = JSON.parse(localStorage.getItem(UKEY) || "null"); UPDATES = (c && c.updates) || []; } catch(e){ UPDATES = []; }
   }
 
-  renderStats(); renderDecisions(); renderTracks(); renderTap(); renderChips();
+  renderStats(); renderDecisions(); renderTracks(); renderTap(); renderChips(); renderToolStats();
   renderHist(); renderUpdates(); renderSet();
   el("footSrc").textContent = 'المصدر: ' + (META.source || '') + '. أي رقم مكتوب جنبه مصدره، واللي مش مسجل مكتوب «مش مسجل».';
   route();

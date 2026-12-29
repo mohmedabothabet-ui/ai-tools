@@ -6,9 +6,10 @@
   "url": "https://chatgpt.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "مربوطة ومتحققة",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال — خطة Free",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 2,
@@ -17,9 +18,10 @@
   "url": "https://claude.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "مربوطة ومتحققة",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال — خطة Free",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 3,
@@ -28,9 +30,10 @@
   "url": "https://gemini.google.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "مربوطة ومتحققة",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال — حساب جوجل",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 4,
@@ -39,9 +42,10 @@
   "url": "https://character.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال — KnightlyHorse8615",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 5,
@@ -50,9 +54,10 @@
   "url": "https://chat.deepseek.com",
   "login": "Google / إيميل / Apple",
   "price": "مجاني",
-  "status": "جاهزة بجوجل",
-  "note": "صفحة الدخول بتعرض Log in with Google",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 6,
@@ -61,8 +66,8 @@
   "url": "https://grok.com",
   "login": "Google أو حساب X",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مش متأكد",
+  "note": "محتاج حساب X — ممنوع نلمسه",
   "tap": false
  },
  {
@@ -72,9 +77,10 @@
   "url": "https://chat.mistral.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "الموقع بيمنع القراءة الآلية — الرابط صحيح",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال — Default Workspace",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 8,
@@ -83,9 +89,10 @@
   "url": "https://www.perplexity.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 9,
@@ -94,9 +101,10 @@
   "url": "https://poe.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "الموقع بيمنع القراءة الآلية — الرابط صحيح",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال — معرف: mohmedabothabet",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 10,
@@ -105,8 +113,8 @@
   "url": "https://chat.qwen.ai",
   "login": "Google / GitHub / إيميل",
   "price": "مجاني",
-  "status": "جاهزة بجوجل",
-  "note": "Continue with Google موجود على صفحة الدخول",
+  "status": "مش متأكد",
+  "note": "كابتشا سلايدر قفلت التسجيل بعد محاولتين",
   "tap": false
  },
  {
@@ -116,8 +124,8 @@
   "url": "https://you.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "التسجيل نجح، بس البحث محتاج اشتراك",
   "tap": false
  },
  {
@@ -127,8 +135,8 @@
   "url": "https://huggingface.co/chat",
   "login": "إيميل وباسورد (Hugging Face)",
   "price": "مجاني",
-  "status": "محتاجة باسورد",
-  "note": "بيدخل بحساب Hugging Face — مفيش جوجل",
+  "status": "مدفوعة",
+  "note": "محتاج credits مدفوعة",
   "tap": false
  },
  {
@@ -138,8 +146,8 @@
   "url": "https://www.kimi.com",
   "login": "إيميل وباسورد",
   "price": "مجاني",
-  "status": "محتاجة باسورد",
-  "note": "إيميل/رقم — الصفحة مش بتوضح خيارات الدخول",
+  "status": "مش متأكد",
+  "note": "بيرفض إلا برقم موبايل",
   "tap": false
  },
  {
@@ -149,8 +157,8 @@
   "url": "https://www.meta.ai",
   "login": "حساب Facebook / Instagram",
   "price": "مجاني",
-  "status": "محتاجة باسورد",
-  "note": "حساب فيسبوك/إنستجرام — جوجل مش بديل",
+  "status": "محتاجة ضغطة",
+  "note": "دخول فيسبوك — خطر على حسابه",
   "tap": true
  },
  {
@@ -160,9 +168,10 @@
   "url": "https://copilot.microsoft.com",
   "login": "إيميل وباسورد (Microsoft)",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "حساب مايكروسوفت — جوجل مش بديل",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال — حساب مايكروسوفت",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 16,
@@ -171,8 +180,8 @@
   "url": "https://pi.ai",
   "login": "إيميل وباسورد",
   "price": "مجاني",
-  "status": "محتاجة باسورد",
-  "note": "إيميل/رقم — جوجل مش ظاهر",
+  "status": "مش متأكد",
+  "note": "الصفحة شغالة بس بيطلب اسم وبيعلّق",
   "tap": false
  },
  {
@@ -182,8 +191,8 @@
   "url": "https://www.copy.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتغيّرت",
-  "note": "بقى Fullcast — منصة GTM AI",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "الشركة بقت Fullcast",
   "tap": false,
   "closed": "اتغيّرت"
  },
@@ -194,9 +203,10 @@
   "url": "https://www.grammarly.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب اتعمل — الباسورد في الخزنة",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 19,
@@ -205,8 +215,8 @@
   "url": "https://www.jasper.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "مفيش طبقة مجانية",
   "tap": false
  },
  {
@@ -216,8 +226,8 @@
   "url": "https://lex.page",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتقفلت",
-  "note": "بيقفل 31 ديسمبر 2026",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "Lex is shutting down on December 31, 2026",
   "tap": false,
   "closed": "اتقفلت"
  },
@@ -228,8 +238,8 @@
   "url": "https://www.notion.com",
   "login": "Google",
   "price": "مدفوع (إضافة)",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "الـAI إضافة مدفوعة فوق Notion",
   "tap": false
  },
  {
@@ -239,9 +249,10 @@
   "url": "https://quillbot.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "بيشتغل من غير تسجيل",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 23,
@@ -250,8 +261,8 @@
   "url": "https://rytr.me",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتغيّرت",
-  "note": "بقى AI Relationship Manager",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "بقى AI Relationship Manager مش أداة كتابة",
   "tap": false,
   "closed": "اتغيّرت"
  },
@@ -262,8 +273,8 @@
   "url": "https://www.sudowrite.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -273,9 +284,10 @@
   "url": "https://www.wordtune.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "دخل المحرر وطلع توصيات فعلية",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 26,
@@ -284,7 +296,7 @@
   "url": "https://writesonic.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتغيّرت",
+  "status": "اتقفلت أو اتغيرت",
   "note": "بقى AI Search Visibility Platform",
   "tap": false,
   "closed": "اتغيّرت"
@@ -296,8 +308,8 @@
   "url": "https://clipdrop.co",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مش متأكد",
+  "note": "الموقع اندمج في Jasper — زر التسجيل بيفتح تاب فاضي",
   "tap": false
  },
  {
@@ -307,8 +319,8 @@
   "url": "https://www.freepik.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتدمجت",
-  "note": "اتدمج في Magnific · المنصة اتجددت باسم Magnific AI",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "بقى magnific.com",
   "tap": false,
   "closed": "اتدمجت"
  },
@@ -319,8 +331,8 @@
   "url": "https://ideogram.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "الحساب اتعمل بس التوليد محتاج credits",
   "tap": false
  },
  {
@@ -330,9 +342,10 @@
   "url": "https://www.krea.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "حساب جديد بكود إيميل — محتاجة استبيان 7 خطوات",
+  "tap": false,
+  "acc": "خطوة"
  },
  {
   "n": 31,
@@ -341,9 +354,10 @@
   "url": "https://leonardo.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "حساب جديد بكود إيميل + باسورد من الخزنة",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 32,
@@ -352,8 +366,8 @@
   "url": "https://www.midjourney.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "مفيش طبقة مجانية",
   "tap": false
  },
  {
@@ -363,9 +377,10 @@
   "url": "https://creator.nightcafe.studio",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "بيولّد من غير تسجيل — عرض الصورة بيطلب حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 34,
@@ -374,9 +389,10 @@
   "url": "https://www.photoroom.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "حساب جديد بكود إيميل — محتاجة استبيان أونبوردنج",
+  "tap": false,
+  "acc": "خطوة"
  },
  {
   "n": 35,
@@ -385,8 +401,8 @@
   "url": "https://playgroundai.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتغيّرت",
-  "note": "بقى playgroundai.com",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "الدومين اتحول من playground.com لـ playgroundai.com",
   "tap": false,
   "closed": "اتغيّرت"
  },
@@ -397,9 +413,10 @@
   "url": "https://www.recraft.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "حساب جديد بكود إيميل — 60 credit في الرصيد",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 37,
@@ -408,8 +425,8 @@
   "url": "https://www.remove.bg",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتدمجت",
-  "note": "اتدمج في Canva · الموقع بيمنع القراءة الآلية — الرابط صحيح",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "بيحوّل على canva.com — الخدمة اتدمجت",
   "tap": false,
   "closed": "اتدمجت"
  },
@@ -420,8 +437,8 @@
   "url": "https://firefly.adobe.com",
   "login": "Adobe (يقبل جوجل)",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "Adobe ID بالإيميل — صفحة الدخول الرسمية مفيهاش جوجل",
+  "status": "محتاجة ضغطة",
+  "note": "ضغطة تحقق على حساب Adobe",
   "tap": true
  },
  {
@@ -431,9 +448,10 @@
   "url": "https://www.bing.com/create",
   "login": "إيميل وباسورد (Microsoft)",
   "price": "مجاني",
-  "status": "محتاجة باسورد",
-  "note": "حساب مايكروسوفت",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "شغال — ولّد صورة فعلًا",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 40,
@@ -442,8 +460,8 @@
   "url": "https://bfl.ai",
   "login": "إيميل / API",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "API keys — مفيش حساب بجوجل",
+  "status": "مدفوعة",
+  "note": "محتاج مفتاح API مدفوع",
   "tap": false
  },
  {
@@ -453,9 +471,10 @@
   "url": "https://upscayl.org",
   "login": "مفيش حساب (برنامج محلي)",
   "price": "مجاني مفتوح المصدر",
-  "status": "جاهزة من غير حساب",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "برنامج محلي — مفيش حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 42,
@@ -464,8 +483,8 @@
   "url": "https://sora.com",
   "login": "حساب ChatGPT",
   "price": "مجاني + مدفوع",
-  "status": "اتدمجت",
-  "note": "بقى جوه ChatGPT · الموقع بيمنع القراءة الآلية — الرابط صحيح",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "بقى جوه ChatGPT على sora.chatgpt.com",
   "tap": false,
   "closed": "اتدمجت"
  },
@@ -476,8 +495,8 @@
   "url": "https://www.capcut.com",
   "login": "Google / TikTok",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -487,8 +506,8 @@
   "url": "https://captions.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "مونتاج فيديو وسَبتايتلز بالذكاء الاصطناعي",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -498,8 +517,8 @@
   "url": "https://www.d-id.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -509,8 +528,8 @@
   "url": "https://www.descript.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -520,8 +539,8 @@
   "url": "https://flow.google.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "اتدمجت",
-  "note": "بقى على flow.google.com",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "labs.google/flow بقى flow.google.com",
   "tap": false,
   "closed": "اتدمجت"
  },
@@ -532,8 +551,8 @@
   "url": "https://www.heygen.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -543,8 +562,8 @@
   "url": "https://invideo.io",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -554,8 +573,8 @@
   "url": "https://lumalabs.ai/dream-machine",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -565,8 +584,8 @@
   "url": "https://www.opus.pro",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -576,8 +595,8 @@
   "url": "https://pictory.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -587,8 +606,8 @@
   "url": "https://pika.art",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -598,8 +617,8 @@
   "url": "https://runway.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -609,8 +628,8 @@
   "url": "https://www.synthesia.io",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -620,8 +639,8 @@
   "url": "https://www.veed.io",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -631,8 +650,8 @@
   "url": "https://hailuoai.video",
   "login": "إيميل وباسورد",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "إيميل/رقم — مش متأكد لو فيه جوجل",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -642,8 +661,8 @@
   "url": "https://klingai.com",
   "login": "إيميل وباسورد",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "إيميل/رقم — مش متأكد لو فيه جوجل",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -653,8 +672,8 @@
   "url": "https://www.assemblyai.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -664,8 +683,8 @@
   "url": "https://elevenlabs.io",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -675,8 +694,8 @@
   "url": "https://krisp.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -686,8 +705,8 @@
   "url": "https://www.lalal.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -697,8 +716,8 @@
   "url": "https://moises.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -708,8 +727,8 @@
   "url": "https://murf.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -719,8 +738,8 @@
   "url": "https://play.ht",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مش متأكد",
+  "note": "الدومين مش موجود",
   "tap": false
  },
  {
@@ -730,8 +749,8 @@
   "url": "https://speechify.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -741,8 +760,8 @@
   "url": "https://suno.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -752,8 +771,8 @@
   "url": "https://www.udio.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -763,8 +782,8 @@
   "url": "https://wisprflow.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "إملاء بالكلام في أي تطبيق",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -774,8 +793,8 @@
   "url": "https://podcast.adobe.com",
   "login": "Adobe (يقبل جوجل)",
   "price": "مجاني",
-  "status": "محتاجة باسورد",
-  "note": "Adobe ID بالإيميل — مفيش جوجل",
+  "status": "محتاجة ضغطة",
+  "note": "ضغطة تحقق على حساب Adobe",
   "tap": true
  },
  {
@@ -785,9 +804,10 @@
   "url": "https://github.com/openai/whisper",
   "login": "مفيش حساب (كود)",
   "price": "مجاني مفتوح المصدر",
-  "status": "جاهزة من غير حساب",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "كود مفتوح — مفيش حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 72,
@@ -796,8 +816,8 @@
   "url": "https://claude.com/product/claude-code",
   "login": "حساب Claude",
   "price": "مدفوع",
-  "status": "مربوطة ومتحققة",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -807,8 +827,8 @@
   "url": "https://chatgpt.com/codex",
   "login": "حساب ChatGPT",
   "price": "مدفوع",
-  "status": "مربوطة ومتحققة",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -818,8 +838,8 @@
   "url": "https://bolt.new",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -829,8 +849,8 @@
   "url": "https://cursor.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -840,8 +860,8 @@
   "url": "https://devin.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -851,8 +871,8 @@
   "url": "https://github.com/google-gemini/gemini-cli",
   "login": "حساب Google",
   "price": "مجاني (بحدود)",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تثبيت على الجهاز + حساب جوجل",
   "tap": false
  },
  {
@@ -862,8 +882,8 @@
   "url": "https://lovable.dev",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -873,8 +893,8 @@
   "url": "https://www.qodo.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -884,8 +904,8 @@
   "url": "https://replit.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -895,8 +915,8 @@
   "url": "https://supermaven.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتقفلت",
-  "note": "الموقع بيقول: deployment temporarily paused",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "This deployment is temporarily paused",
   "tap": false,
   "closed": "اتقفلت"
  },
@@ -907,8 +927,8 @@
   "url": "https://www.tabnine.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتدمجت",
-  "note": "اتدمج في Tricentis · الموقع الرسمي بقى تابع لـ Tricentis",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "بقى tricentis.com",
   "tap": false,
   "closed": "اتدمجت"
  },
@@ -919,8 +939,8 @@
   "url": "https://windsurf.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "اتدمجت",
-  "note": "بقى Devin Desktop · شركة Cognition اللي بتملك Devin اشترتها، والمنتج بقى اسمه Devin Desktop",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "بقى Devin Desktop على devin.ai/desktop",
   "tap": false,
   "closed": "اتدمجت"
  },
@@ -931,8 +951,8 @@
   "url": "https://v0.app",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -942,9 +962,10 @@
   "url": "https://aider.chat",
   "login": "مفيش حساب (API)",
   "price": "مجاني مفتوح المصدر",
-  "status": "جاهزة من غير حساب",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "أداة مفتوحة — مفيش حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 86,
@@ -953,9 +974,10 @@
   "url": "https://cline.bot",
   "login": "مفيش حساب (إضافة)",
   "price": "مجاني مفتوح المصدر",
-  "status": "جاهزة من غير حساب",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "إضافة مفتوحة — مفيش حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 87,
@@ -964,9 +986,10 @@
   "url": "https://www.continue.dev",
   "login": "مفيش حساب (إضافة)",
   "price": "مجاني مفتوح المصدر",
-  "status": "جاهزة من غير حساب",
-  "note": "اتملكته Cursor في 2026 — لسه مفتوح المصدر",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "إضافة مفتوحة — مفيش حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 88,
@@ -975,9 +998,10 @@
   "url": "https://github.com/features/copilot",
   "login": "حساب GitHub",
   "price": "مدفوع (فيه طبقة مجانية)",
-  "status": "مش متأكد",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الطبقة المجانية مفعّلة على حسابه",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 89,
@@ -986,8 +1010,8 @@
   "url": "https://www.connectedpapers.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -997,8 +1021,8 @@
   "url": "https://consensus.app",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1008,8 +1032,8 @@
   "url": "https://elicit.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1019,8 +1043,8 @@
   "url": "https://exa.ai",
   "login": "Google",
   "price": "مدفوع / API",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج مفتاح API مدفوع",
   "tap": false
  },
  {
@@ -1030,8 +1054,8 @@
   "url": "https://notebook.google.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "الاسم الرسمي بقى Gemini Notebook",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بحساب جوجل",
   "tap": false
  },
  {
@@ -1041,8 +1065,8 @@
   "url": "https://app.researchrabbit.ai",
   "login": "Google",
   "price": "مجاني",
-  "status": "جاهزة بجوجل",
-  "note": "الموقع بيمنع القراءة الآلية — الرابط صحيح",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1052,8 +1076,8 @@
   "url": "https://www.scholarcy.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1063,8 +1087,8 @@
   "url": "https://scispace.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1074,8 +1098,8 @@
   "url": "https://scite.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1085,8 +1109,8 @@
   "url": "https://kagi.com",
   "login": "إيميل وباسورد",
   "price": "مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "إيميل + باسورد — مفيش سوشيال لوجين",
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1096,9 +1120,10 @@
   "url": "https://www.semanticscholar.org",
   "login": "مفيش حساب",
   "price": "مجاني",
-  "status": "جاهزة من غير حساب",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "بيشتغل من غير حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 100,
@@ -1107,8 +1132,8 @@
   "url": "https://www.airtable.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1118,8 +1143,8 @@
   "url": "https://www.beautiful.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1129,8 +1154,8 @@
   "url": "https://www.chatpdf.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "تسأل أي PDF وتاخد إجابة منه",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1140,8 +1165,8 @@
   "url": "https://clickup.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1151,8 +1176,8 @@
   "url": "https://coda.io",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1162,8 +1187,8 @@
   "url": "https://fathom.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1173,8 +1198,8 @@
   "url": "https://fireflies.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1184,9 +1209,10 @@
   "url": "https://gamma.app",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "حساب جديد بلينك إيميل + باسورد — Workspace شغال",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 108,
@@ -1195,8 +1221,8 @@
   "url": "https://www.granola.ai",
   "login": "إيميل / Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1206,8 +1232,8 @@
   "url": "https://www.loom.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "فيديو شاشة + تفريغ وتلخيص تلقائي",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1217,8 +1243,8 @@
   "url": "https://mem.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1228,8 +1254,8 @@
   "url": "https://miro.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "بوردات ورسم أفكار بالذكاء الاصطناعي",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1239,8 +1265,8 @@
   "url": "https://otter.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1250,8 +1276,8 @@
   "url": "https://www.presentations.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1261,8 +1287,8 @@
   "url": "https://www.shortwave.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1272,8 +1298,8 @@
   "url": "https://superhuman.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1283,8 +1309,8 @@
   "url": "https://www.zoom.com/en/products/ai-assistant/",
   "login": "Google / Microsoft / إيميل",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "Sign in with Google موجود على صفحة Zoom",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1294,8 +1320,8 @@
   "url": "https://tldv.io",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1305,8 +1331,8 @@
   "url": "https://www.adobe.com/acrobat/generative-ai-pdf.html",
   "login": "Adobe (يقبل جوجل)",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "Adobe ID بالإيميل — مفيش جوجل",
+  "status": "محتاجة ضغطة",
+  "note": "ضغطة تحقق على حساب Adobe",
   "tap": true
  },
  {
@@ -1316,8 +1342,8 @@
   "url": "https://www.microsoft.com/microsoft-365/copilot",
   "login": "إيميل وباسورد (Microsoft)",
   "price": "مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "حساب شغل/مؤسسة + اشتراك — جوجل مش بديل",
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1327,9 +1353,10 @@
   "url": "https://www.canva.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "الموقع بيمنع القراءة الآلية — الرابط صحيح",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "حساب جديد بكود إيميل — دخل وكمّل الأونبوردنج",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 121,
@@ -1338,8 +1365,8 @@
   "url": "https://durable.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1349,8 +1376,8 @@
   "url": "https://www.figma.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1360,8 +1387,8 @@
   "url": "https://www.framer.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1371,8 +1398,8 @@
   "url": "https://looka.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1382,8 +1409,8 @@
   "url": "https://www.napkin.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": "يحوّل النص لدايجرامات وإنفوجرافيك",
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1393,8 +1420,8 @@
   "url": "https://uizard.io",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1404,8 +1431,8 @@
   "url": "https://www.visily.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1415,8 +1442,8 @@
   "url": "https://www.adobe.com/express",
   "login": "Adobe (يقبل جوجل)",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "Adobe ID بالإيميل — مفيش جوجل",
+  "status": "محتاجة ضغطة",
+  "note": "ضغطة تحقق على حساب Adobe",
   "tap": true
  },
  {
@@ -1426,8 +1453,8 @@
   "url": "https://www.akkio.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1437,8 +1464,8 @@
   "url": "https://deepnote.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1448,8 +1475,8 @@
   "url": "https://hex.tech",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1459,8 +1486,8 @@
   "url": "https://julius.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1470,8 +1497,8 @@
   "url": "https://www.obviously.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1481,8 +1508,8 @@
   "url": "https://rows.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1492,8 +1519,8 @@
   "url": "https://powerbi.microsoft.com",
   "login": "إيميل وباسورد (Microsoft)",
   "price": "مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "لازم حساب شغل/مؤسسة مايكروسوفت",
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1503,9 +1530,10 @@
   "url": "https://translate.google.com",
   "login": "Google",
   "price": "مجاني",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "بيشتغل من غير حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 137,
@@ -1514,8 +1542,8 @@
   "url": "https://immersivetranslate.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1525,9 +1553,10 @@
   "url": "https://www.reverso.net",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "بيشتغل من غير تسجيل",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 139,
@@ -1536,8 +1565,8 @@
   "url": "https://www.smartcat.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1547,9 +1576,10 @@
   "url": "https://www.deepl.com",
   "login": "إيميل وباسورد",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "إيميل + باسورد، أو SSO للشركات بس — مفيش جوجل",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب شغال",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 141,
@@ -1558,9 +1588,10 @@
   "url": "https://translator.microsoft.com",
   "login": "إيميل وباسورد (Microsoft)",
   "price": "مجاني",
-  "status": "محتاجة باسورد",
-  "note": "حساب مايكروسوفت",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "بيشتغل من غير تسجيل",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 142,
@@ -1569,8 +1600,8 @@
   "url": "https://www.duolingo.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1580,8 +1611,8 @@
   "url": "https://www.khanmigo.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1591,8 +1622,8 @@
   "url": "https://mathpix.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1602,8 +1633,8 @@
   "url": "https://photomath.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1613,8 +1644,8 @@
   "url": "https://quizlet.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1624,8 +1655,8 @@
   "url": "https://socratic.org",
   "login": "Google",
   "price": "مجاني",
-  "status": "اتقفلت",
-  "note": "اتقفل وبيوجّه على Google Lens",
+  "status": "اتقفلت أو اتغيرت",
+  "note": "اتقفل وبيحوّل على Google Lens",
   "tap": false,
   "closed": "اتقفلت"
  },
@@ -1636,8 +1667,8 @@
   "url": "https://www.speak.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1647,9 +1678,10 @@
   "url": "https://www.wolframalpha.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "بيشتغل من غير حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 150,
@@ -1658,8 +1690,8 @@
   "url": "https://www.adcreative.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1669,8 +1701,8 @@
   "url": "https://buffer.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1680,8 +1712,8 @@
   "url": "https://www.hubspot.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1691,8 +1723,8 @@
   "url": "https://predis.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1702,8 +1734,8 @@
   "url": "https://www.semrush.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1713,8 +1745,8 @@
   "url": "https://surferseo.com",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1724,8 +1756,8 @@
   "url": "https://www.genspark.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1735,8 +1767,8 @@
   "url": "https://www.lindy.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1746,8 +1778,8 @@
   "url": "https://www.make.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1757,8 +1789,8 @@
   "url": "https://manus.im",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1768,8 +1800,8 @@
   "url": "https://relevanceai.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1779,8 +1811,8 @@
   "url": "https://zapier.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1790,8 +1822,8 @@
   "url": "https://n8n.io",
   "login": "إيميل / Google",
   "price": "مجاني (استضافة ذاتية) + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1801,9 +1833,10 @@
   "url": "https://dify.ai",
   "login": "إيميل وباسورد",
   "price": "مجاني (استضافة ذاتية) + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "إيميل + باسورد أو GitHub",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الـWorkspace شغال — 200 credits",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 164,
@@ -1812,8 +1845,8 @@
   "url": "https://flowiseai.com",
   "login": "مفيش حساب (استضافة ذاتية)",
   "price": "مجاني مفتوح المصدر",
-  "status": "جاهزة من غير حساب",
-  "note": null,
+  "status": "مش متأكد",
+  "note": "الدومين مش موجود",
   "tap": false
  },
  {
@@ -1823,8 +1856,8 @@
   "url": "https://platform.claude.com",
   "login": "نفس حساب Claude",
   "price": "مدفوع",
-  "status": "مربوطة ومتحققة",
-  "note": "Continue with your Claude Console account — الـ API محتاج رصيد",
+  "status": "مدفوعة",
+  "note": "محتاج مفتاح API مدفوع",
   "tap": false
  },
  {
@@ -1834,8 +1867,8 @@
   "url": "https://platform.openai.com",
   "login": "نفس حساب ChatGPT",
   "price": "مدفوع",
-  "status": "مربوطة ومتحققة",
-  "note": "الدخول بنفس حساب ChatGPT — الـ API محتاج رصيد مدفوع",
+  "status": "مدفوعة",
+  "note": "محتاج مفتاح API مدفوع",
   "tap": false
  },
  {
@@ -1845,8 +1878,8 @@
   "url": "https://fireworks.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1856,8 +1889,8 @@
   "url": "https://aistudio.google.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بحساب جوجل",
   "tap": false
  },
  {
@@ -1867,8 +1900,8 @@
   "url": "https://groq.com",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1878,8 +1911,8 @@
   "url": "https://openrouter.ai",
   "login": "Google",
   "price": "مجاني + مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "جاهزة تحتاج تسجيل",
+  "note": "تسجيل بإيميل",
   "tap": false
  },
  {
@@ -1889,8 +1922,8 @@
   "url": "https://replicate.com",
   "login": "GitHub / Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1900,8 +1933,8 @@
   "url": "https://www.together.ai",
   "login": "Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1911,8 +1944,8 @@
   "url": "https://fal.ai",
   "login": "GitHub / Google",
   "price": "مدفوع",
-  "status": "جاهزة بجوجل",
-  "note": null,
+  "status": "مدفوعة",
+  "note": "محتاج اشتراك — مفيش خطة مجانية",
   "tap": false
  },
  {
@@ -1922,9 +1955,10 @@
   "url": "https://huggingface.co",
   "login": "إيميل وباسورد",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "حساب HF: يوزر/إيميل + باسورد — مفيش جوجل",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "الحساب دخل — HuggingChat لوحده محتاج credits",
+  "tap": false,
+  "acc": "حساب"
  },
  {
   "n": 175,
@@ -1933,8 +1967,8 @@
   "url": "https://console.mistral.ai",
   "login": "API فقط",
   "price": "مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "الموقع بيمنع القراءة — مش متأكد من خيارات الدخول",
+  "status": "مدفوعة",
+  "note": "محتاج مفتاح API مدفوع",
   "tap": false
  },
  {
@@ -1944,8 +1978,8 @@
   "url": "https://build.nvidia.com",
   "login": "إيميل وباسورد",
   "price": "مجاني + مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "حساب NVIDIA بالإيميل",
+  "status": "مش متأكد",
+  "note": "محتاج حساب NVIDIA",
   "tap": false
  },
  {
@@ -1955,8 +1989,8 @@
   "url": "https://console.x.ai",
   "login": "API فقط",
   "price": "مدفوع",
-  "status": "محتاجة باسورد",
-  "note": "حساب X أو إيميل — جوجل مش ظاهر",
+  "status": "مدفوعة",
+  "note": "محتاج مفتاح API مدفوع",
   "tap": false
  },
  {
@@ -1966,9 +2000,10 @@
   "url": "https://lmstudio.ai",
   "login": "مفيش حساب (محلي)",
   "price": "مجاني",
-  "status": "جاهزة من غير حساب",
-  "note": "برنامج محلي — الموقع الرسمي دلوقتي بيركز على الـ agent",
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "برنامج محلي — مفيش حساب",
+  "tap": false,
+  "acc": "بدون"
  },
  {
   "n": 179,
@@ -1977,8 +2012,9 @@
   "url": "https://ollama.com",
   "login": "مفيش حساب (محلي)",
   "price": "مجاني مفتوح المصدر",
-  "status": "جاهزة من غير حساب",
-  "note": null,
-  "tap": false
+  "status": "مربوطة وشغالة",
+  "note": "برنامج محلي — مفيش حساب",
+  "tap": false,
+  "acc": "بدون"
  }
 ]

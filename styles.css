@@ -369,3 +369,36 @@
   .sbtn{flex:1; padding:12px; border-radius:12px; font-size:13.5px; font-weight:600;
     background:rgba(110,231,255,.12); border:1px solid rgba(110,231,255,.3); color:#d7f4ff}
   .sbtn.danger{background:rgba(251,113,133,.1); border-color:rgba(251,113,133,.3); color:#fda4af}
+
+  /* ============================================================
+     حالة الأدوات الجديدة: مدفوعة · بحسابي · من غير حساب · محتاجة خطوة
+     ============================================================ */
+  .pill.p-paid{background:rgba(167,139,250,.14); color:#c4b5fd; border:1px solid rgba(167,139,250,.32)}
+  .accrow{display:flex; gap:6px; margin-top:-2px}
+  .acc{font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px}
+  .acc.a-acct{background:rgba(52,211,153,.16); color:#6ee7b7; border:1px solid rgba(52,211,153,.34)}
+  .acc.a-free{background:rgba(110,231,255,.14); color:#a5f0ff; border:1px solid rgba(110,231,255,.32)}
+  .acc.a-step{background:rgba(251,191,36,.14); color:#fcd34d; border:1px solid rgba(251,191,36,.32)}
+
+  .tstats{display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:4px 0 12px}
+  @media(min-width:620px){ .tstats{grid-template-columns:repeat(7,1fr)} }
+  .ts{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line);
+    border-radius:12px; padding:9px 6px; text-align:center}
+  .ts b{display:block; font-size:17px; font-weight:800; color:#fff; line-height:1.2}
+  .ts span{display:block; font-size:10px; color:var(--dim2); margin-top:2px}
+  .ts.ok{border-color:rgba(52,211,153,.34)} .ts.ok b{color:#6ee7b7}
+  .ts.g{border-color:rgba(96,165,250,.3)} .ts.g b{color:#93c5fd}
+  .ts.pw{border-color:rgba(251,191,36,.3)} .ts.pw b{color:#fcd34d}
+  .ts.paid{border-color:rgba(167,139,250,.3)} .ts.paid b{color:#c4b5fd}
+  .ts.cl{border-color:rgba(251,113,133,.28)} .ts.cl b{color:#fda4af}
+  .ts.unk{border-color:rgba(148,163,184,.26)} .ts.unk b{color:#cbd5e1}
+  .tsplit{grid-column:1/-1; font-size:11px; color:var(--dim); text-align:center; padding:6px 4px 0; line-height:1.7}
+  .tsplit b{color:#e6ebff}
+
+  .tsnap{display:flex; align-items:center; gap:9px; margin:-4px 0 14px; padding:11px 13px; border-radius:13px;
+    background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line)}
+  .tsnap .sn-ic{flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+    font-size:13px; color:#a5b4fc; background:rgba(139,92,246,.16); border:1px solid rgba(139,92,246,.3)}
+  .tsnap .sn-t{flex:none; font-size:13px; font-weight:700; color:#fff}
+  .tsnap .sn-n{flex:1; min-width:0; font-size:11px; color:var(--dim); line-height:1.5}
+  .tsnap .sn-go{flex:none; color:var(--acc); font-size:17px}
