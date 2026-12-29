@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="شغل محمد">
-<link rel="stylesheet" href="./styles.css?v=8">
+<link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body>
 <div class="offline" id="offline">مفيش نت دلوقتي — كل حاجة شغالة من النسخة المحفوظة</div>
@@ -22,20 +22,12 @@
 <header>
   <div class="wrap">
     <div class="brand">
-      <button class="burger" id="burger" aria-label="القايمة">☰</button>
+      <button class="burger" id="burger" aria-label="المزيد">☰</button>
       <div class="bt">
         <h1>شغل محمد</h1>
-        <p id="brandsub">جاري التحميل…</p>
+        <p id="brandsub" hidden></p>
       </div>
-      <div class="spacer"></div>
-      <button class="install" id="installBtn">تثبيت</button>
     </div>
-    <nav class="tabs" id="tabs">
-      <button class="tab on" data-tab="home">المسارات</button>
-      <button class="tab" data-tab="tools">الأدوات</button>
-      <button class="tab" data-tab="history">السجل</button>
-      <button class="tab" data-tab="updates">إيه اللي بيتعمل</button>
-    </nav>
   </div>
 </header>
 
@@ -45,13 +37,14 @@
     <div><b>شغل محمد</b><span id="dsub">كل المسارات</span></div>
   </div>
   <nav class="dnav">
-    <a href="#/" data-nav="home"><span>▤</span> المسارات</a>
+    <a href="#/tracks" data-nav="tracks"><span>▤</span> المسارات</a>
     <a href="#/tools" data-nav="tools"><span>⌘</span> الأدوات</a>
     <a href="#/history" data-nav="history"><span>◷</span> السجل</a>
     <a href="#/updates" data-nav="updates"><span>✦</span> إيه اللي بيتعمل</a>
     <a href="#/settings" data-nav="settings"><span>⚙</span> الإعدادات</a>
   </nav>
   <div class="dfoot">
+    <button class="install" id="installBtn">تثبيت على الشاشة الرئيسية</button>
     <p>الردود بتوصلك على تليجرام، وبتتسجل هنا في السجل.</p>
     <a class="askall" href="https://t.me/instinct_telegram_bot" target="_blank" rel="noopener">افتح شات محمد على تليجرام</a>
   </div>
@@ -60,8 +53,11 @@
 
 <main class="wrap">
 
+  <!-- ================= الشاشة الأولى: خانة وبس ================= -->
+  <div id="viewHome"></div>
+
   <!-- ================= المسارات ================= -->
-  <div id="viewHome">
+  <div id="viewTracks" hidden>
     <div class="stats" id="stats"></div>
     <p class="upd" id="upd"></p>
     <a class="tsnap" id="tsnap" href="#/tools"></a>
@@ -157,6 +153,7 @@
       <button class="csend" id="send" aria-label="إرسال">↑</button>
     </div>
     <div class="chint">الطلب بيتبعت لمحمد على تليجرام — الرد هيوصلك هناك، وهيتسجل هنا في السجل.</div>
+    <button class="morebtn" id="cmore">المزيد ☰</button>
     <input type="file" id="fileImg" accept="image/*" hidden>
   </div>
 </div>
@@ -175,6 +172,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=8" defer></script>
+<script src="./app.js?v=9" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v8";
+const APP_VER = "v9";
 const BOT = "https://t.me/instinct_telegram_bot";
 const HKEY = "work_hist_v1";
 const UKEY = "work_updates_v1";
@@ -469,7 +469,7 @@ async function sendRequest(){
   link.href = tg(full); link.target = "_blank"; link.rel = "noopener";
   document.body.appendChild(link); link.click(); link.remove();
   a.value = ""; pendingImg = null; cchipsRender(); grow();
-  toast(img ? "الطلب اتسجل — الصورة اتنسخت، والصقها في تليجرام" : "الطلب اتسجل — الرد هيوصلك على تليجرام");
+  toast(img ? "اتبعت ✓ — الصورة اتنسخت، الصقها في تليجرام" : "اتبعت ✓");
 }
 el("send").addEventListener("click", sendRequest);
 el("ask").addEventListener("keydown", (e)=>{
@@ -484,8 +484,9 @@ function setTab(name){
   document.querySelectorAll(".dnav a").forEach(a => a.classList.toggle("on", a.dataset.nav === name));
 }
 function showView(v){
-  ["viewHome","viewTrack","viewTools","viewHistory","viewUpdates","viewSettings"]
+  ["viewHome","viewTracks","viewTrack","viewTools","viewHistory","viewUpdates","viewSettings"]
     .forEach(id => { el(id).hidden = (id !== v); });
+  document.body.dataset.view = v.replace(/^view/, "").toLowerCase();
 }
 function drawer(open){
   el("drawer").classList.toggle("show", open);
@@ -499,7 +500,8 @@ function route(){
   const h = location.hash || "#/";
   const m = h.match(/^#\/t\/([\w-]+)/);
   drawer(false);
-  if(m){ renderTrack(m[1]); showView("viewTrack"); setTab("home"); }
+  if(m){ renderTrack(m[1]); showView("viewTrack"); setTab("tracks"); }
+  else if(h.indexOf("#/tracks") === 0){ renderStats(); renderDecisions(); renderTracks(); showView("viewTracks"); setTab("tracks"); }
   else if(h.indexOf("#/tools") === 0){ renderChips(); renderTools(); showView("viewTools"); setTab("tools"); }
   else if(h.indexOf("#/history") === 0){ renderHist(); showView("viewHistory"); setTab("history"); }
   else if(h.indexOf("#/updates") === 0){ renderUpdates(); showView("viewUpdates"); setTab("updates"); }
@@ -508,11 +510,8 @@ function route(){
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
-el("tabs").addEventListener("click", (e)=>{
-  const b = e.target.closest(".tab"); if(!b) return;
-  const map = { home: "#/", tools: "#/tools", history: "#/history", updates: "#/updates" };
-  location.hash = map[b.dataset.tab] || "#/";
-});
+const moreBtn = el("cmore");
+if(moreBtn) moreBtn.addEventListener("click", ()=> drawer(true));
 
 let gT;
 el("gq").addEventListener("input", ()=>{ clearTimeout(gT); gT = setTimeout(()=>globalSearch(el("gq").value), 90); });
