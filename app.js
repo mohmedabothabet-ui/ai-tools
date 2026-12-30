@@ -3,7 +3,7 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v14";
+const APP_VER = "v15";
 
 /* ============================================================
    إعدادات التوصيل — التبديل سطر واحد بس
@@ -619,6 +619,7 @@ function syncComposerPad(){
   const fixed = getComputedStyle(c).position === "fixed";
   const h = fixed ? Math.round(c.getBoundingClientRect().height) : 0;
   document.body.style.setProperty("--chh", (h ? h + 12 : 0) + "px");
+  document.documentElement.style.setProperty("--chh", (h ? h + 12 : 0) + "px");
 }
 function grow(){
   const a = el("ask");
@@ -675,6 +676,7 @@ async function sendRequest(){
       if(res && res.id != null && Number(res.id) > lastSince) lastSince = Number(res.id);
       pushHist(body);
       toast("اتبعت — مستني الرد…");
+      maybeAskPush();
     }catch(err){
       const mine = chatBox() ? chatBox().querySelectorAll(".bubble.me") : [];
       const last = mine.length ? mine[mine.length - 1] : null;
@@ -758,6 +760,7 @@ function showView(v){
   ["viewHome","viewTracks","viewWaiting","viewTrack","viewTools","viewHistory","viewUpdates","viewSettings"]
     .forEach(id => { el(id).hidden = (id !== v); });
   document.body.dataset.view = v.replace(/^view/, "").toLowerCase();
+  requestAnimationFrame(()=>{ try { syncComposerPad(); } catch(e){} });
 }
 function drawer(open){
   el("drawer").classList.toggle("show", open);
@@ -888,5 +891,157 @@ async function boot(){
   updateBack();
   startChatPolling();
 }
+
+/* ============================================================
+   v15: الإشعارات — الفرونت بس
+   المفاتيح وتخزين الاشتراكات والإرسال على السيرفر.
+   ============================================================ */
+const VAPID_PUBLIC = "BP1Lhv-zZlOamjx_EkbFx3JiTS2B7OAp0W1Qo5vNVkJvJZebLy3-emWg0rf2MHeYOOauNICYjDumhGbYqCOlH7I";
+const PUSH_ASKED = "push_asked_v1";
+const NOTIF_BAR_OFF = "notif_bar_off_v1";
+
+function isStandalone(){
+  try { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
+  catch(e){ return false; }
+}
+function pushSupport(){
+  if(!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "unsupported";
+  if(isIOS && !isStandalone()) return "ios-needs-install";
+  return "ok";
+}
+function notifState(){
+  const sup = pushSupport();
+  if(sup !== "ok") return sup;
+  try { return Notification.permission; } catch(e){ return "unsupported"; }
+}
+function b64ToU8(base64){
+  const pad = "=".repeat((4 - base64.length % 4) % 4);
+  const raw = atob((base64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  const out = new Uint8Array(raw.length);
+  for(let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+function showNotifBar(on){
+  const bar = el("notifBar");
+  if(!bar) return;
+  let off = false;
+  try { off = localStorage.getItem(NOTIF_BAR_OFF) === "1"; } catch(e){}
+  bar.hidden = !(on && !off);
+}
+function renderNotif(){
+  const st = notifState();
+  const label = el("setNotif"), btn = el("btnNotif"), hint = el("notifHint");
+  if(!label) return;
+  let subbed = false;
+  try { subbed = localStorage.getItem("push_sub_v1") === "1"; } catch(e){}
+  const txt = {
+    granted: subbed ? "مفعّلة" : "الإذن مفتوح — مش متسجلة على السيرفر",
+    denied: "مقفولة من المتصفح",
+    default: "لسه مش مفعّلة",
+    unsupported: "المتصفح مش بيدعمها",
+    "ios-needs-install": "على الآيفون: لازم تثبّت الأبلكيشن الأول"
+  }[st] || "مش مسجل";
+  label.textContent = txt;
+  if(btn){
+    btn.hidden = !(st === "default" || st === "denied" || (st === "granted" && !subbed));
+    btn.textContent = st === "denied" ? "الإشعارات مقفولة — إزاي تفتحها" : "فعّل الإشعارات";
+  }
+  if(hint){
+    if(st === "ios-needs-install"){
+      hint.hidden = false;
+      hint.textContent = "آيفون: الإشعارات بتشتغل بس لما الأبلكيشن يكون متثبت على الشاشة الرئيسية (iOS 16.4 وأحدث). ثبّته الأول من «تثبيت على الشاشة الرئيسية»، وبعدها ارجع هنا.";
+    } else if(st === "unsupported"){
+      hint.hidden = false;
+      hint.textContent = "المتصفح ده مش بيدعم إشعارات الويب.";
+    } else if(st === "denied"){
+      hint.hidden = false;
+      hint.textContent = "الإشعارات مقفولة من إعدادات المتصفح. افتح إعدادات الموقع في المتصفح وفعّل «الإشعارات» يدويًا.";
+    } else if(st === "granted" && !subbed){
+      hint.hidden = false;
+      hint.textContent = "الإذن مفتوح، بس الاشتراك لسه مش متسجل على السيرفر — دوس «فعّل الإشعارات» تاني لما السيرفر يبقى جاهز.";
+    } else {
+      hint.hidden = true; hint.textContent = "";
+    }
+  }
+  showNotifBar(st === "denied");
+}
+async function enablePush(){
+  const st = notifState();
+  if(st === "unsupported"){ toast("المتصفح ده مش بيدعم الإشعارات"); return null; }
+  if(st === "ios-needs-install"){ toast("على الآيفون: ثبّت الأبلكيشن الأول وبعدها الإشعارات تشتغل"); return null; }
+  if(st === "denied"){ toast("الإشعارات مقفولة — فعّلها من إعدادات المتصفح"); showNotifBar(true); return null; }
+  let perm = "default";
+  try { perm = await Notification.requestPermission(); } catch(e){}
+  try { localStorage.setItem(PUSH_ASKED, "1"); } catch(e){}
+  renderNotif();
+  if(perm !== "granted") return null;
+  if(!VAPID_PUBLIC){ toast("الإذن اتفتح — مستنيين مفتاح السيرفر"); return null; }
+  let sub = null;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: b64ToU8(VAPID_PUBLIC)
+    });
+  } catch(e){ toast("مقدرتش أفعّل الإشعارات على الجهاز ده"); return null; }
+  const saved = await savePushSub(sub);
+  renderNotif();
+  if(saved === "ok") toast("الإشعارات اتفعّلت");
+  else if(saved === "not-ready") toast("الإشعارات مش مفعّلة دلوقتي — السيرفر لسه مش جاهز");
+  return sub;
+}
+
+/* تسجيل الاشتراك على السيرفر — 503 معناها «مش جاهز»، مش فشل */
+async function savePushSub(sub){
+  let payload;
+  try { payload = (sub && sub.toJSON) ? sub.toJSON() : sub; } catch(e){ payload = sub; }
+  try {
+    const r = await fetch(CHAT_HOST + "/api/push/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ device: getDevice(), subscription: payload })
+    });
+    if(r.ok){
+      try { localStorage.setItem("push_sub_v1", "1"); } catch(e){}
+      return "ok";
+    }
+    if(r.status === 503){
+      try { localStorage.removeItem("push_sub_v1"); } catch(e){}
+      return "not-ready";
+    }
+    try { localStorage.removeItem("push_sub_v1"); } catch(e){}
+    return "failed:" + r.status;
+  } catch(e){
+    return "failed:network";
+  }
+}
+function maybeAskPush(){
+  try { if(localStorage.getItem(PUSH_ASKED) === "1") return; } catch(e){}
+  if(notifState() !== "default") return;
+  try { localStorage.setItem(PUSH_ASKED, "1"); } catch(e){}
+  setTimeout(()=>{ enablePush(); }, 1200);
+}
+if(el("btnNotif")) el("btnNotif").addEventListener("click", enablePush);
+if(el("notifBarX")) el("notifBarX").addEventListener("click", ()=>{
+  try { localStorage.setItem(NOTIF_BAR_OFF, "1"); } catch(e){}
+  showNotifBar(false);
+});
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("message", (ev)=>{
+    const d = ev.data || {};
+    if(d && d.type === "open-chat") openChatFromPush();
+  });
+}
+function openChatFromPush(){
+  if(location.hash && location.hash !== "#/") location.hash = "#/";
+  else { showView && showView("viewHome"); setTab && setTab(""); }
+  setTimeout(()=>{ const a = el("ask"); if(a) a.focus(); }, 150);
+}
+/* ?chat=1 — من الإشعار */
+if(/[?&]chat=1/.test(location.search)){
+  window.addEventListener("load", ()=> setTimeout(openChatFromPush, 400));
+}
+renderNotif();
+
 watchPending();
 boot();

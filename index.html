@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="شغل محمد">
-<link rel="stylesheet" href="./styles.css?v=14">
+<link rel="stylesheet" href="./styles.css?v=15">
 </head>
 <body>
 <div class="offline" id="offline">مفيش نت دلوقتي — كل حاجة شغالة من النسخة المحفوظة</div>
@@ -53,6 +53,10 @@
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
+<div class="notifbar" id="notifBar" hidden>
+  <span id="notifBarTxt">الإشعارات مقفولة — فعّلها من إعدادات المتصفح</span>
+  <button id="notifBarX" aria-label="قفل التنبيه">×</button>
+</div>
 
 <main class="wrap">
 
@@ -153,6 +157,13 @@
       <div class="setrow"><b>آخر تحديث للبيانات</b><span id="setData">—</span></div>
       <div class="setrow"><b>الطلبات المحفوظة</b><span id="setHist">—</span></div>
     </div>
+    <div class="setrows" style="margin-top:10px">
+      <div class="setrow"><b>الإشعارات</b><span id="setNotif">—</span></div>
+    </div>
+    <p class="hintline" id="notifHint" hidden></p>
+    <div class="setacts">
+      <button class="sbtn" id="btnNotif" hidden>فعّل الإشعارات</button>
+    </div>
     <div class="setacts">
       <button class="sbtn" id="btnRefresh">حدّث البيانات</button>
       <button class="sbtn danger" id="btnClearHist">امسح السجل</button>
@@ -198,6 +209,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=14" defer></script>
+<script src="./app.js?v=15" defer></script>
 </body>
 </html>
