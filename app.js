@@ -3,7 +3,7 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v9";
+const APP_VER = "v10";
 const BOT = "https://t.me/instinct_telegram_bot";
 const HKEY = "work_hist_v1";
 const UKEY = "work_updates_v1";
@@ -477,6 +477,49 @@ el("ask").addEventListener("keydown", (e)=>{
 });
 
 /* ============================================================
+   مستني منك
+   ============================================================ */
+function renderWaiting(){
+  const taps = TTOOLS.filter(t => t.status === "محتاجة ضغطة" && !isClosedTool(t));
+  const decs = [];
+  for(const t of TRACKS) for(const d of t.decisions) decs.push({t: t, d: d});
+  const miss = [];
+  for(const t of TRACKS) for(const i of t.items) if(i.s === "مش مسجل") miss.push({t: t, i: i});
+
+  if(el("waitTools")){
+    el("waitTools").innerHTML = taps.map(cardHTML).join("");
+    el("waitToolsSec").hidden = !taps.length;
+    el("waitToolsN").textContent = taps.length + " أداة";
+  }
+  if(el("waitDec")){
+    el("waitDec").innerHTML = decs.map(function(x){
+      return '<a class="dec" href="#/t/'+x.t.id+'"><span class="dn">'+esc(x.t.num)+'</span>'+
+        '<div class="dt"><b>'+esc(x.d.q)+'</b><span>'+esc(x.t.name)+'</span>'+
+        (x.d.note?'<p>'+esc(x.d.note)+'</p>':'')+'</div><span class="go">\u203a</span></a>';
+    }).join("");
+    el("waitDecSec").hidden = !decs.length;
+    el("waitDecN").textContent = decs.length + " قرار";
+  }
+  if(el("waitMiss")){
+    let h = miss.map(function(x){
+      return '<a class="dec" href="#/t/'+x.t.id+'"><span class="dn">'+esc(x.t.num)+'</span>'+
+        '<div class="dt"><b>'+esc(x.i.t)+'</b><span>'+esc(x.t.name)+'</span></div>'+
+        '<span class="go">\u203a</span></a>';
+    }).join("");
+    const named = TRACKS.reduce(function(a,t){ return a + t.items.length; }, 0);
+    const reg = (META && META.registry) || {};
+    if(reg.total && reg.total > named){
+      h += '<div class="dec"><span class="dn">!</span><div class="dt"><b>'+(reg.total - named)+' بند في الجرد من غير اسم</b>'+
+        '<span>الجرد بيذكر '+reg.total+' بند، واللي اتسمى بالاسم '+named+'</span></div></div>';
+    }
+    el("waitMiss").innerHTML = h;
+    el("waitMissSec").hidden = !h;
+    el("waitMissN").textContent = miss.length + " بند";
+  }
+  el("waitCount").textContent = (taps.length + decs.length + miss.length) + " حاجة";
+}
+
+/* ============================================================
    التوجيه
    ============================================================ */
 function setTab(name){
@@ -484,7 +527,7 @@ function setTab(name){
   document.querySelectorAll(".dnav a").forEach(a => a.classList.toggle("on", a.dataset.nav === name));
 }
 function showView(v){
-  ["viewHome","viewTracks","viewTrack","viewTools","viewHistory","viewUpdates","viewSettings"]
+  ["viewHome","viewTracks","viewWaiting","viewTrack","viewTools","viewHistory","viewUpdates","viewSettings"]
     .forEach(id => { el(id).hidden = (id !== v); });
   document.body.dataset.view = v.replace(/^view/, "").toLowerCase();
 }
@@ -502,6 +545,7 @@ function route(){
   drawer(false);
   if(m){ renderTrack(m[1]); showView("viewTrack"); setTab("tracks"); }
   else if(h.indexOf("#/tracks") === 0){ renderStats(); renderDecisions(); renderTracks(); showView("viewTracks"); setTab("tracks"); }
+  else if(h.indexOf("#/waiting") === 0){ renderWaiting(); showView("viewWaiting"); setTab("waiting"); }
   else if(h.indexOf("#/tools") === 0){ renderChips(); renderTools(); showView("viewTools"); setTab("tools"); }
   else if(h.indexOf("#/history") === 0){ renderHist(); showView("viewHistory"); setTab("history"); }
   else if(h.indexOf("#/updates") === 0){ renderUpdates(); showView("viewUpdates"); setTab("updates"); }
