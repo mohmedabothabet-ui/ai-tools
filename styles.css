@@ -538,3 +538,11 @@ body.has-chat[data-view="home"] .morebtn{display:none}
   width:18px; height:18px; top:-6px; inset-inline-start:-7px; border-radius:999px;
   font-size:11px; font-weight:800; color:#3b0a12; line-height:14px; text-align:center;
   display:grid; place-items:center}
+
+/* ============================================================
+   v13: وضع التثبيت (standalone)
+   ============================================================ */
+@media (display-mode: standalone){
+  #installBtn{display:none !important}
+  body{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+}
