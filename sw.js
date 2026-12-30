@@ -4,10 +4,10 @@
    كده أي نشر جديد بيوصل فورًا، ومفيش نسخة قديمة عالقة.
    كل نشر بيغيّر رقم النسخة تحت + رقم ?v= في index.html
    ============================================================ */
-const CACHE = 'work-app-v15';
+const CACHE = 'work-app-v17';
 const ASSETS = [
   './', './index.html',
-  './styles.css?v=15', './app.js?v=15',
+  './styles.css?v=17', './app.js?v=17',
   './tools.json', './tracks.json', './todos.json', './updates.json',
   './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
@@ -71,6 +71,11 @@ function pushData(ev){
   return d;
 }
 
+const PUSH_LOG = [];
+function logPush(entry){
+  try { PUSH_LOG.unshift(entry); if (PUSH_LOG.length > 10) PUSH_LOG.pop(); } catch (e) {}
+  self.__pushLog = PUSH_LOG;
+}
 async function showPush(d){
   d = d || {};
   const title = d.title || PUSH_FALLBACK.title;
@@ -85,11 +90,14 @@ async function showPush(d){
     data: { url: d.url || PUSH_FALLBACK.url, ts: Date.now() }
   };
   await self.registration.showNotification(title, opts);
-  return { title: title, body: opts.body, icon: opts.icon, badge: opts.badge, url: opts.data.url };
+  const out = { title: title, body: opts.body, icon: opts.icon, badge: opts.badge, url: opts.data.url };
+  logPush({ at: new Date().toISOString(), raw: d, shown: out });
+  return out;
 }
 
 async function handleNotificationClick(data){
   const url = (data && data.url) || PUSH_FALLBACK.url;
+  // يقبل الشكلين: "/ai-tools/?chat=1" (مطلق من الأصل) و "./?chat=1" (نسبي على الـscope)
   const target = new URL(url, self.registration.scope).href;
   const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
   for (const c of list) {

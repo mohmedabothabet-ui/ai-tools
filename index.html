@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="شغل محمد">
-<link rel="stylesheet" href="./styles.css?v=15">
+<link rel="stylesheet" href="./styles.css?v=17">
 </head>
 <body>
 <div class="offline" id="offline">مفيش نت دلوقتي — كل حاجة شغالة من النسخة المحفوظة</div>
@@ -48,8 +48,8 @@
   </nav>
   <div class="dfoot">
     <button class="install" id="installBtn">تثبيت على الشاشة الرئيسية</button>
-    <p>الردود بتوصلك على تليجرام، وبتتسجل هنا في السجل.</p>
-    <a class="askall" href="https://t.me/instinct_telegram_bot" target="_blank" rel="noopener">افتح شات محمد على تليجرام</a>
+    <p>الشات جوه الأبلكيشن بيوصل لمحمد، والرد بيجيلك هنا. لو قفلت الأبلكيشن هيجيلك إشعار.</p>
+    <button class="askall" data-openchat>افتح الشات</button>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -168,14 +168,14 @@
       <button class="sbtn" id="btnRefresh">حدّث البيانات</button>
       <button class="sbtn danger" id="btnClearHist">امسح السجل</button>
     </div>
-    <p class="hintline">الرد مش بيوصل جوه الأبلكيشن: الطلب بيتبعت لمحمد على تليجرام، والرد بيجيلك هناك، وبيتسجل هنا في السجل.</p>
+    <p class="hintline">الشات جوه الأبلكيشن بيوصل لمحمد على طول، والرد بيجيلك هنا في نفس الشاشة. لو قفلت الأبلكيشن، بيجيلك إشعار على الموبايل.</p>
   </div>
 </main>
 
 <div class="wrap">
   <footer>
     <p id="footSrc">المصدر: جرد 24 نوفمبر – 28 ديسمبر 2026. أي رقم مكتوب جنبه مصدره، واللي مش مسجل مكتوب «مش مسجل».</p>
-    <a class="askall" href="https://t.me/instinct_telegram_bot" target="_blank" rel="noopener">افتح شات محمد على تليجرام</a>
+    <button class="askall" data-openchat>افتح الشات</button>
   </footer>
 </div>
 
@@ -189,7 +189,7 @@
       <textarea id="ask" rows="1" placeholder="عايز إيه؟" aria-label="عايز إيه؟"></textarea>
       <button class="csend" id="send" aria-label="إرسال">↑</button>
     </div>
-    <div class="chint">الطلب بيتبعت لمحمد على تليجرام — الرد هيوصلك هناك، وهيتسجل هنا في السجل.</div>
+    <div class="chint">بيتبعت لمحمد على طول — والرد بيجيلك هنا في الشات.</div>
     <button class="morebtn" id="cmore">المزيد ☰</button>
     <input type="file" id="fileImg" accept="image/*" hidden>
   </div>
@@ -209,6 +209,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=15" defer></script>
+<script src="./app.js?v=17" defer></script>
 </body>
 </html>

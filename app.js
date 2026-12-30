@@ -3,7 +3,7 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v15";
+const APP_VER = "v17";
 
 /* ============================================================
    إعدادات التوصيل — التبديل سطر واحد بس
@@ -1021,6 +1021,10 @@ function maybeAskPush(){
   try { localStorage.setItem(PUSH_ASKED, "1"); } catch(e){}
   setTimeout(()=>{ enablePush(); }, 1200);
 }
+document.querySelectorAll("[data-openchat]").forEach(b=>b.addEventListener("click", ()=>{
+  try { drawer(false); } catch(e){}
+  openChatFromPush();
+}));
 if(el("btnNotif")) el("btnNotif").addEventListener("click", enablePush);
 if(el("notifBarX")) el("notifBarX").addEventListener("click", ()=>{
   try { localStorage.setItem(NOTIF_BAR_OFF, "1"); } catch(e){}
