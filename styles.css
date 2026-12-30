@@ -427,3 +427,59 @@ body[data-view="home"] .morebtn{display:block; margin:18px auto 0; padding:9px 2
   font-size:13px; font-weight:600; color:var(--dim);
   background:rgba(255,255,255,.045); border:1px solid var(--line)}
 @media(max-height:620px){ body[data-view="home"] .composer{margin-top:18vh} }
+
+/* ============================================================
+   v11: لمس 44 · خط 12 · زرار رجوع
+   ============================================================ */
+.dnav a{min-height:48px}
+.cbtn{width:44px; height:44px}
+body[data-view="home"] .cbtn{width:44px; height:44px}
+.csbtn,.csend{min-width:44px; min-height:44px}
+.install{min-height:44px; padding:11px 16px}
+.btn{min-height:46px}
+.card .sub, .card .note{font-size:12px}
+.brand p{font-size:12px}
+.chint{font-size:12px}
+.hintline{font-size:12.5px}
+.backbtn{flex:none; margin-inline-start:auto; width:44px; height:44px; border-radius:12px;
+  display:grid; place-items:center; font-size:20px; line-height:1; color:var(--txt);
+  background:rgba(255,255,255,.06); border:1px solid var(--line)}
+.backbtn:active{transform:scale(.96)}
+body[data-view="home"] .backbtn{display:none}
+
+/* الحد الأدنى المطلق لحجم الخط: 12 بكسل */
+.acc,
+.achip,
+.card .note,
+.card .sub,
+.chint,
+.chip b,
+.dec .dn,
+.dec .dt span,
+.dfoot p,
+.drawer .dhead span,
+.hdate,
+.hero .hint,
+.hstat,
+.item .in,
+.item .is,
+.item .it .tin,
+.nk,
+.ns,
+.pill,
+.src,
+.stat span,
+.tabs .tab,
+.taprow .w,
+.tc-meta,
+.tnum,
+.todo .to,
+.toolrows li span,
+.ts span,
+.tsnap .sn-n,
+.tsplit,
+.umeta,
+.upd,
+.ustat,
+.utrack{font-size:12px}
+.morebtn{min-height:44px; display:inline-flex; align-items:center}

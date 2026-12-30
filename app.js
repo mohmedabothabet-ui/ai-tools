@@ -3,7 +3,8 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v10";
+const APP_VER = "v11";
+const DKEY = "wa_draft_v1";
 const BOT = "https://t.me/instinct_telegram_bot";
 const HKEY = "work_hist_v1";
 const UKEY = "work_updates_v1";
@@ -281,7 +282,7 @@ function cardHTML(t){
     '<p class="need">محتاج: <b>'+esc(t.login)+'</b></p>' + note +
     '<div class="acts">' +
       '<a class="btn open" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">افتح الأداة</a>' +
-      '<a class="btn ask" href="'+askHref(t)+'" target="_blank" rel="noopener" data-ask="'+t.n+'">اسألني</a>' +
+      '<button class="btn ask" type="button" data-ask="'+t.n+'">اسألني</button>' +
     '</div>' +
   '</article>';
 }
@@ -381,8 +382,14 @@ document.addEventListener("click", async (e)=>{
   if(!a) return;
   const t = TTOOLS.find(x=>String(x.n)===a.dataset.ask);
   if(!t) return;
-  try { await navigator.clipboard.writeText("أنا في تطبيق شغل محمد — عايز أشغّل " + t.name + " (" + t.url + ")"); toast("الطلب اتنسخ — الصقه في تليجرام"); }
-  catch(err){}
+  const q = "عايز أشغّل " + t.name + " (" + t.url + ") — إيه الخطوة الجاية؟";
+  const box = el("ask");
+  if(box){
+    box.value = q;
+    try{ localStorage.setItem(DKEY, q); }catch(e){}
+    grow(); box.focus();
+    toast("السؤال جاهز في الخانة — ابعته لما تكون جاهز");
+  }
 });
 
 /* ============================================================
@@ -442,6 +449,7 @@ function grow(){
   a.style.height = Math.min(a.scrollHeight, 140) + "px";
 }
 el("ask").addEventListener("input", grow);
+el("ask").addEventListener("input", ()=>{ try{ localStorage.setItem(DKEY, el("ask").value); }catch(e){} });
 
 async function copyImg(f){
   try {
@@ -463,13 +471,18 @@ async function sendRequest(){
     note = " [صورة: " + img.name + (copied ? " — اتنسخت للحافظة" : "") + "]";
   }
   const full = (txt + note).trim();
+  if(!navigator.onLine){
+    toast("مفيش نت — الكلام سايبه لك في الخانة، جرّب تاني لما النت يرجع");
+    return;
+  }
   pushHist(full);
   try { navigator.clipboard.writeText(full); } catch(e){}
   const link = document.createElement("a");
   link.href = tg(full); link.target = "_blank"; link.rel = "noopener";
   document.body.appendChild(link); link.click(); link.remove();
   a.value = ""; pendingImg = null; cchipsRender(); grow();
-  toast(img ? "اتبعت ✓ — الصورة اتنسخت، الصقها في تليجرام" : "اتبعت ✓");
+  try{ localStorage.removeItem(DKEY); }catch(e){}
+  toast(img ? "افتح تليجرام وابعت — والصورة اتنسخت للحافظة" : "افتح تليجرام وابعت الرسالة من هناك");
 }
 el("send").addEventListener("click", sendRequest);
 el("ask").addEventListener("keydown", (e)=>{
@@ -510,7 +523,7 @@ function renderWaiting(){
     const reg = (META && META.registry) || {};
     if(reg.total && reg.total > named){
       h += '<div class="dec"><span class="dn">!</span><div class="dt"><b>'+(reg.total - named)+' بند في الجرد من غير اسم</b>'+
-        '<span>الجرد بيذكر '+reg.total+' بند، واللي اتسمى بالاسم '+named+'</span></div></div>';
+        '<span>الجرد بيذكر '+reg.total+' بند، واللي اتسمى بالاسم '+named+' — والأسماء مش موجودة في الجرد، فمحتاجين اللوج الأصلي</span></div></div>';
     }
     el("waitMiss").innerHTML = h;
     el("waitMissSec").hidden = !h;
@@ -539,6 +552,18 @@ function drawer(open){
 el("burger").addEventListener("click", ()=> drawer(!el("drawer").classList.contains("show")));
 el("scrim").addEventListener("click", ()=> drawer(false));
 
+let navDepth = 0;
+function backTarget(){
+  const h = location.hash || "#/";
+  if(h.indexOf("#/t/") === 0) return "#/tracks";
+  return "#/";
+}
+function updateBack(){
+  const btn = el("backBtn");
+  if(!btn) return;
+  const h = location.hash || "#/";
+  btn.hidden = (h === "#/" || h === "" || h === "#");
+}
 function route(){
   const h = location.hash || "#/";
   const m = h.match(/^#\/t\/([\w-]+)/);
@@ -552,8 +577,15 @@ function route(){
   else if(h.indexOf("#/settings") === 0){ renderSet(); showView("viewSettings"); setTab(""); }
   else { showView("viewHome"); setTab("home"); }
   window.scrollTo(0, 0);
+  updateBack();
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", ()=>{ navDepth++; route(); });
+const backBtn = el("backBtn");
+if(backBtn) backBtn.addEventListener("click", ()=>{
+  if(navDepth > 0) history.back();
+  else location.hash = backTarget();
+});
+
 const moreBtn = el("cmore");
 if(moreBtn) moreBtn.addEventListener("click", ()=> drawer(true));
 
@@ -623,6 +655,11 @@ async function boot(){
   renderStats(); renderDecisions(); renderTracks(); renderTap(); renderChips(); renderToolStats();
   renderHist(); renderUpdates(); renderSet();
   el("footSrc").textContent = 'المصدر: ' + (META.source || '') + '. أي رقم مكتوب جنبه مصدره، واللي مش مسجل مكتوب «مش مسجل».';
+  try{
+    const d = localStorage.getItem(DKEY);
+    if(d && el("ask")){ el("ask").value = d; grow(); }
+  }catch(e){}
   route();
+  updateBack();
 }
 boot();
