@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="شغل محمد">
-<link rel="stylesheet" href="./styles.css?v=11">
+<link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
 <div class="offline" id="offline">مفيش نت دلوقتي — كل حاجة شغالة من النسخة المحفوظة</div>
@@ -56,7 +56,9 @@
 <main class="wrap">
 
   <!-- ================= الشاشة الأولى: خانة وبس ================= -->
-  <div id="viewHome"></div>
+  <div id="viewHome">
+    <div id="chatlog" class="chatlog" aria-live="polite"></div>
+  </div>
 
   <!-- ================= المسارات ================= -->
   <div id="viewTracks" hidden>
@@ -195,6 +197,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=11" defer></script>
+<script src="./app.js?v=12" defer></script>
 </body>
 </html>

@@ -3,8 +3,32 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v11";
+const APP_VER = "v12";
+
+/* ============================================================
+   إعدادات التوصيل — التبديل سطر واحد بس
+   "telegram" = الحالي (بيفتح تليجرام)   ·   "server" = يبعت على API
+   ============================================================ */
+const SEND_MODE = "server";
+const CHAT_HOST = "https://hearty-dedication-production-4bad3a4a.up.railway.app";
+const CHAT_SEND = CHAT_HOST + "/api/chat/send";
+const CHAT_REPLIES = CHAT_HOST + "/api/chat/replies";
+const CHAT_POLL_MS = 5000;
+const DEVKEY = "wa_device_v1";
 const DKEY = "wa_draft_v1";
+
+function getDevice(){
+  let d = null;
+  try{ d = localStorage.getItem(DEVKEY); }catch(e){}
+  if(!d || !/^[0-9a-f]{32}$/.test(d)){
+    const b = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    d = Array.prototype.map.call(b, function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+    try{ localStorage.setItem(DEVKEY, d); }catch(e){}
+  }
+  return d;
+}
+
 const BOT = "https://t.me/instinct_telegram_bot";
 const HKEY = "work_hist_v1";
 const UKEY = "work_updates_v1";
@@ -52,8 +76,20 @@ const tg = (text) => BOT + "?text=" + encodeURIComponent(text);
 
 let toastT;
 function toast(msg){
-  const t = el("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 3200);
+  const t = el("toast"); if(!t) return;
+  t.textContent = msg;
+  // الحبة تفضل فوق الشريط السفلي بمسافة — مش فوقه
+  let b = 20;
+  const c = document.querySelector(".composer");
+  if(c){
+    const r = c.getBoundingClientRect();
+    const fixed = getComputedStyle(c).position === "fixed";
+    if(fixed && r.height && r.bottom > window.innerHeight - 6)
+      b = Math.round(window.innerHeight - r.top) + 12;
+  }
+  t.style.bottom = "calc(" + b + "px + env(safe-area-inset-bottom))";
+  t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 3000);
 }
 
 /* ---------- السجل (localStorage) ---------- */
@@ -114,6 +150,140 @@ function renderUpdates(){
   }
   el("updList").innerHTML = html;
 }
+
+/* ============================================================
+   سجل الشات (مطفي — بيشتغل بس لما SEND_MODE = "server")
+   ============================================================ */
+let chatPoll = null, lastSince = 0, chatFirstLoad = true, chatError = false;
+const seenIds = {};
+
+async function sendToServer(text){
+  const r = await fetch(CHAT_SEND, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ device: getDevice(), text: text })
+  });
+  const j = await r.json().catch(function(){ return null; });
+  if(!r.ok) throw new Error((j && (j.error || j.message)) || ("HTTP " + r.status));
+  return j;
+}
+
+function chatBox(){ return el("chatlog"); }
+
+function showChat(){
+  setTimeout(syncComposerPad, 0);
+  const box = chatBox();
+  if(!box) return;
+  document.body.classList.toggle("has-chat", box.children.length > 0);
+}
+
+const BASE_TITLE = document.title;
+function pendingFailed(){
+  return document.querySelectorAll(".bubble.me.failed").length;
+}
+function updatePending(){
+  const n = pendingFailed();
+  document.title = (n ? "(" + n + ") " : "") + BASE_TITLE;
+  const s = el("send");
+  if(!s) return;
+  s.classList.toggle("hasfail", n > 0);
+  if(n > 1) s.setAttribute("data-fail", String(n)); else s.removeAttribute("data-fail");
+  s.setAttribute("aria-label", n ? "إرسال — فيه " + n + " رسالة مبعتتش" : "إرسال");
+}
+function watchPending(){
+  const log = chatBox ? chatBox() : null;
+  if(!log || !window.MutationObserver) return;
+  new MutationObserver(()=>updatePending()).observe(log, {childList:true, subtree:true});
+  updatePending();
+}
+function addBubble(text, who, when, opts){
+  const box = chatBox();
+  if(!box) return null;
+  const o = opts || {};
+  const d = document.createElement("div");
+  d.className = "bubble " + who + (o.failed ? " failed" : "");
+  d.textContent = text;
+  const meta = document.createElement("span");
+  meta.className = "bmeta";
+  meta.textContent = o.failed ? "مبعتتش" : (when ? new Date(when).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) : "");
+  if(meta.textContent) d.appendChild(meta);
+  if(o.failed && o.retry){
+    const btn = document.createElement("button");
+    btn.className = "bretry";
+    btn.type = "button";
+    btn.textContent = "جرّب تبعتها تاني";
+    btn.addEventListener("click", function(){ o.retry(d); });
+    d.appendChild(btn);
+  }
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  showChat();
+  return d;
+}
+
+function chatNote(text, btnLabel, onClick){
+  const box = chatBox();
+  if(!box) return;
+  const d = document.createElement("div");
+  d.className = "chatnote";
+  d.textContent = text;
+  if(btnLabel){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = btnLabel;
+    b.addEventListener("click", onClick);
+    d.appendChild(document.createElement("br"));
+    d.appendChild(b);
+  }
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  showChat();
+}
+
+function clearChatNotes(){
+  const box = chatBox();
+  if(!box) return;
+  box.querySelectorAll(".chatnote").forEach(function(n){ n.remove(); });
+  showChat();
+}
+
+async function pollReplies(){
+  if(SEND_MODE !== "server") return;
+  try{
+    const r = await fetch(CHAT_REPLIES + "?device=" + encodeURIComponent(getDevice()) + "&since=" + lastSince, { cache: "no-store" });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const rows = (j && j.rows) || [];
+    clearChatNotes();
+    chatError = false;
+    for(const row of rows){
+      const id = Number(row.id || 0);
+      if(id && seenIds[id]) continue;
+      if(id){ seenIds[id] = 1; if(id > lastSince) lastSince = id; }
+      addBubble(row.text || "", row.from === "agent" ? "them" : "me", row.created_at);
+    }
+    if(chatFirstLoad && !rows.length && !chatBox().querySelector(".bubble")){
+      chatNote("لسه مفيش ردود — أول ما محمد يرد هتلاقيها هنا");
+    }
+    chatFirstLoad = false;
+  }catch(e){
+    if(chatError) return;
+    chatError = true;
+    chatNote("مش قادر أجيب الردود دلوقتي — يمكن النت قطع", "جرّب تاني", function(){ chatError = false; clearChatNotes(); pollReplies(); });
+  }
+}
+
+function startChatPolling(){
+  if(SEND_MODE !== "server" || chatPoll) return;
+  chatPoll = setInterval(function(){ if(!document.hidden) pollReplies(); }, CHAT_POLL_MS);
+  pollReplies();
+}
+
+document.addEventListener("visibilitychange", function(){
+  if(SEND_MODE !== "server") return;
+  if(document.hidden){ if(chatPoll){ clearInterval(chatPoll); chatPoll = null; } }
+  else { pollReplies(); if(!chatPoll) chatPoll = setInterval(function(){ if(!document.hidden) pollReplies(); }, CHAT_POLL_MS); }
+});
 
 /* ============================================================
    الرئيسية
@@ -443,12 +613,30 @@ if(SR){
   });
 }
 
+function syncComposerPad(){
+  const c = document.querySelector(".composer");
+  if(!c) return;
+  const fixed = getComputedStyle(c).position === "fixed";
+  const h = fixed ? Math.round(c.getBoundingClientRect().height) : 0;
+  document.body.style.setProperty("--chh", (h ? h + 12 : 0) + "px");
+}
 function grow(){
   const a = el("ask");
+  if(!a) return;
   a.style.height = "auto";
-  a.style.height = Math.min(a.scrollHeight, 140) + "px";
+  const cs = getComputedStyle(a);
+  const max = parseInt(cs.maxHeight, 10) || 140;
+  const want = a.scrollHeight;
+  a.style.height = Math.min(want, max) + "px";
+  const over = want > max + 1;
+  a.style.overflowY = over ? "auto" : "hidden";
+  if(over && document.activeElement === a) a.scrollTop = a.scrollHeight;
+  syncComposerPad();
 }
 el("ask").addEventListener("input", grow);
+el("ask").addEventListener("focus", ()=>{ const x=el("ask"); if(x.scrollHeight > x.clientHeight + 1) x.scrollTop = x.scrollHeight; });
+window.addEventListener("resize", ()=>{ grow(); });
+window.addEventListener("orientationchange", ()=>{ setTimeout(grow, 120); });
 el("ask").addEventListener("input", ()=>{ try{ localStorage.setItem(DKEY, el("ask").value); }catch(e){} });
 
 async function copyImg(f){
@@ -473,6 +661,33 @@ async function sendRequest(){
   const full = (txt + note).trim();
   if(!navigator.onLine){
     toast("مفيش نت — الكلام سايبه لك في الخانة، جرّب تاني لما النت يرجع");
+    return;
+  }
+  if(SEND_MODE === "server"){
+    const body = full;
+    addBubble(body, "me", null, {});
+    a.value = ""; pendingImg = null; cchipsRender(); grow();
+    try{ localStorage.removeItem(DKEY); }catch(e){}
+    const box = document.querySelector(".cbox");
+    if(box){ box.classList.add("sending"); box.setAttribute("aria-busy","true"); }
+    try{
+      const res = await sendToServer(body);
+      if(res && res.id != null && Number(res.id) > lastSince) lastSince = Number(res.id);
+      pushHist(body);
+      toast("اتبعت — مستني الرد…");
+    }catch(err){
+      const mine = chatBox() ? chatBox().querySelectorAll(".bubble.me") : [];
+      const last = mine.length ? mine[mine.length - 1] : null;
+      if(last) last.remove();
+      addBubble(body, "me", null, { failed: true, retry: function(el2){
+        if(el2) el2.remove();
+        el("ask").value = body;
+        sendRequest();
+      }});
+      toast("مقدرتش أبعت: " + (err && err.message ? err.message : "خطأ"));
+    } finally {
+      if(box){ box.classList.remove("sending"); box.removeAttribute("aria-busy"); }
+    }
     return;
   }
   pushHist(full);
@@ -661,5 +876,7 @@ async function boot(){
   }catch(e){}
   route();
   updateBack();
+  startChatPolling();
 }
+watchPending();
 boot();
