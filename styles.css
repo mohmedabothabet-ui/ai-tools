@@ -546,3 +546,8 @@ body.has-chat[data-view="home"] .morebtn{display:none}
   #installBtn{display:none !important}
   body{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 }
+
+/* v14: زرار التثبيت في الهيدر — يظهر بس لما المتصفح يسمح بالتثبيت */
+.hdrinstall{display:none; margin-inline-start:8px; min-height:40px; padding:8px 14px; font-size:12.5px}
+.hdrinstall.show{display:inline-flex}
+@media (display-mode: standalone){ .hdrinstall{display:none !important} }

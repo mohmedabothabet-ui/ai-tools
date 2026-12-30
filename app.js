@@ -3,7 +3,7 @@
    البيانات: tracks.json · tools.json · todos.json · updates.json
    ============================================================ */
 
-const APP_VER = "v13";
+const APP_VER = "v14";
 
 /* ============================================================
    إعدادات التوصيل — التبديل سطر واحد بس
@@ -813,13 +813,23 @@ el("clr").addEventListener("click", ()=>{ el("q").value = ""; renderTools(); el(
 /* التثبيت */
 let deferred = null;
 const installBtn = el("installBtn");
+const installBtn2 = el("installBtn2");
+const installBtns = [installBtn, installBtn2].filter(Boolean);
+function setInstall(on){ installBtns.forEach(b=>b.classList.toggle("show", !!on)); }
+async function doInstall(ev){
+  if(deferred){
+    deferred.prompt();
+    try{ await deferred.userChoice; }catch(e){}
+    deferred = null; setInstall(false);
+  } else if(ev && ev.currentTarget === installBtn2){
+    el("sheet").classList.add("show");
+  }
+}
 window.addEventListener("beforeinstallprompt", (e)=>{
-  e.preventDefault(); deferred = e; installBtn.classList.add("show");
+  e.preventDefault(); deferred = e; setInstall(true);
 });
-installBtn.addEventListener("click", async ()=>{
-  if(deferred){ deferred.prompt(); await deferred.userChoice; deferred = null; installBtn.classList.remove("show"); }
-  else { el("sheet").classList.add("show"); }
-});
+window.addEventListener("appinstalled", ()=>{ deferred = null; setInstall(false); });
+installBtns.forEach(b=>b.addEventListener("click", doInstall));
 el("sheetClose").addEventListener("click", ()=> el("sheet").classList.remove("show"));
 el("sheet").addEventListener("click", (e)=>{ if(e.target.id==="sheet") el("sheet").classList.remove("show"); });
 
